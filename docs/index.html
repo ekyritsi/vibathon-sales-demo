@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vibathon · See AI build software · Northstar</title>
-<meta name="description" content="Watch a live GitHub Copilot build, then try the Northstar sales dashboard in your browser. No coding or downloads required.">
+<meta name="description" content="Build your own sales dashboard from an Excel file with the GitHub Copilot app. No coding, no Git, no repository.">
 <style>
   :root{
     --navy:#14213D; --navy-2:#1d2d52; --teal:#087F8C; --teal-soft:#e3f3f4;
@@ -112,7 +112,7 @@
     <span class="brand">Northstar Vibathon</span>
     <a href="#company">The company</a>
     <a href="#agenda">Agenda</a>
-    <a href="#steps">Browser exercise</a>
+    <a href="#steps">Build your app</a>
     <a href="#concepts">Skills · Agents · MCP</a>
     <a href="#models">Model cost</a>
     <a href="#help">Help</a>
@@ -123,7 +123,7 @@
   <div class="wrap">
     <span class="eyebrow">TD SYNNEX Bangalore · Live hands-on demo</span>
     <h1>See AI build software</h1>
-    <p class="lead">Watch the presenter build a sales dashboard with GitHub Copilot, then put it to work in your browser. No coding, downloads or sign-in required for the exercise.</p>
+    <p class="lead">Watch the presenter build a sales dashboard with GitHub Copilot, then build your own from an Excel file and add a feature. All you need is the Copilot app and the event account. No coding, no Git.</p>
     <div class="meta">
       <span class="chip">📅 Wednesday, 2 December 2026</span>
       <span class="chip">🕚 11:00 – 11:40</span>
@@ -131,8 +131,8 @@
       <span class="chip">🧪 Fictional data only</span>
     </div>
     <div class="row">
-      <a class="btn" href="#steps">Start the browser exercise →</a>
-      <a class="btn ghost" href="#desktop">Follow along in Copilot (optional)</a>
+      <a class="btn" href="#steps">Start building →</a>
+      <a class="btn ghost" href="northstar-deals.xlsx" download>Download the Excel deals</a>
     </div>
   </div>
 </header>
@@ -184,15 +184,15 @@
 <section id="agenda">
   <div class="wrap">
     <h2>What we'll run in 40 minutes</h2>
-    <p class="sub">One story: <strong>shared context → working app → canvas → reusable skill</strong>. You make business decisions; Copilot does the building.</p>
+    <p class="sub">One story: <strong>Excel data → your own app → a feature you plan → canvas and skill</strong>. You make the decisions; Copilot does the building.</p>
     <ol class="agenda">
-      <li><time>11:00</time><div><strong>Meet Northstar.</strong> Your role, the data, and the question: where should we focus?</div></li>
-      <li><time>11:03</time><div><strong>Watch the live build.</strong> The presenter turns the data into a working dashboard with one request.</div></li>
-      <li><time>11:09</time><div><strong>Use and challenge the app</strong> <span class="you">You</span> Filter to Proposal. Which deal would you discuss first, and why?</div></li>
-      <li><time>11:14</time><div><strong>Canvas.</strong> See a meeting brief open beside the conversation. Is its recommendation backed by the data?</div></li>
-      <li><time>11:19</time><div><strong>Skill.</strong> See how the company playbook adds a forecast and flags deals that need attention.</div></li>
-      <li><time>11:27</time><div><strong>Test a decision &amp; tour the app.</strong> <span class="you">You</span> Add a $50k deal; the presenter shows agents and MCP.</div></li>
-      <li><time>11:32</time><div><strong>Two quick shares</strong> from the room.</div></li>
+      <li><time>11:00</time><div><strong>Meet Northstar.</strong> Your role, the deals in Excel, and the question: where should we focus?</div></li>
+      <li><time>11:04</time><div><strong>Watch the live build.</strong> The presenter turns the Excel file into a working dashboard with one prompt.</div></li>
+      <li><time>11:08</time><div><strong>Create your app</strong> <span class="you">You</span> Attach the Excel file in a chat and build your own dashboard (step D).</div></li>
+      <li><time>11:15</time><div><strong>Plan a feature</strong> <span class="you">You</span> Pick search, big deals or overdue; agree the plan before any change (step E).</div></li>
+      <li><time>11:20</time><div><strong>Implement and reload</strong> <span class="you">You</span> Build it, refresh the browser, check it works (step F).</div></li>
+      <li><time>11:25</time><div><strong>Tour: canvas, skill, agents, MCP.</strong> The presenter applies the team playbook skill.</div></li>
+      <li><time>11:31</time><div><strong>Two quick shares</strong> from the room.</div></li>
       <li><time>11:35</time><div><strong>Fusion vs single model:</strong> same result, what did it cost?</div></li>
       <li><time>11:38</time><div><strong>Close</strong>: what would you build for your own team?</div></li>
     </ol>
@@ -202,46 +202,11 @@
 <!-- STEPS -->
 <section id="steps">
   <div class="wrap">
-    <h2>Try it in your browser</h2>
-    <p class="sub">Use the same eight Northstar deals as the live build. You don't need an account or the Copilot app to do these steps.</p>
+    <h2>Build your own app: just the Copilot app and your event account</h2>
+    <p class="sub">No coding, no repository, no Git commands, nothing else to install. You work in a plain <strong>chat</strong> in the app, attach an Excel file, and Copilot builds a dashboard you open in your browser. Then you plan and add a feature yourself.</p>
 
-    <div class="step build" id="step-a">
+    <div class="step" id="step-a">
       <div class="letter">A</div>
-      <div>
-        <h3>Open the practice dashboard</h3>
-        <p>It opens in a new tab. Come back here for the next steps.</p>
-        <a class="btn" href="fallback/index.html" target="_blank" rel="noopener">Open the Northstar dashboard ↗</a>
-      </div>
-    </div>
-
-    <div class="step build" id="step-b">
-      <div class="letter">B</div>
-      <div>
-        <h3>Choose a deal to discuss</h3>
-        <p>Set <strong>Filter by stage</strong> to <strong>Proposal</strong>. Compare Fabrikam and Wide World Importers. Which would you discuss first, and what would you ask the deal owner?</p>
-        <div class="done">✓ Check: <strong>2 deals · $140,000 total · $70,000 average</strong>.</div>
-      </div>
-    </div>
-
-    <div class="step build" id="step-c">
-      <div class="letter">C</div>
-      <div>
-        <h3>Add a $50,000 deal and check the totals</h3>
-        <p>Choose <strong>Add opportunity</strong>. Enter a fictional company, <strong>50000</strong> for the value, <strong>Proposal</strong> for the stage, a close date after 1 December 2026, and a next action such as “Send revised proposal”. Click <strong>Add deal</strong>.</p>
-        <div class="done">✓ Check: Proposal is now <strong>3 deals · $190,000 total</strong>. Switch to <strong>All stages</strong> to see <strong>$745,000</strong> in total deal value.</div>
-        <p>Compare your decision with a neighbour. Reloading the dashboard resets the practice data.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="desktop">
-  <div class="wrap">
-    <h2>Follow along in the Copilot app (optional)</h2>
-    <p class="sub">Watch the live build, or build your own copy if the desktop app runs on your laptop. <a href="https://github.com/github/app#prerequisites">The app requires Git</a>. If it isn't already available or the app won't open, skip this section and <a href="#steps">use the browser exercise</a>. No Git installation for this workshop.</p>
-
-    <div class="step" id="step-d">
-      <div class="letter">D</div>
       <div>
         <h3>Get your GitHub account for the session</h3>
         <div class="account">
@@ -259,54 +224,102 @@
       </div>
     </div>
 
-    <div class="step" id="step-e">
-      <div class="letter">E</div>
+    <div class="step" id="step-b">
+      <div class="letter">B</div>
       <div>
-        <h3>Open or download the GitHub Copilot app and sign in</h3>
-        <p>If you don't have the app yet and your laptop meets the requirements, pick your download. On Mac, check the Apple menu → <em>About This Mac</em>: “Apple M…” means Apple Silicon.</p>
+        <h3>Download the GitHub Copilot app and sign in</h3>
+        <p>On Mac, check Apple menu → <em>About This Mac</em>: “Apple M…” means Apple Silicon.</p>
         <div class="dl">
           <a class="btn light" href="https://github.com/github/app/releases/latest/download/GitHub-Copilot-windows-x64-setup.exe">Windows (most PCs)</a>
           <a class="btn light" href="https://github.com/github/app/releases/latest/download/GitHub-Copilot-darwin-arm64.dmg"> Mac · Apple Silicon (M1–M4)</a>
           <a class="btn light" href="https://github.com/github/app/releases/latest/download/GitHub-Copilot-darwin-x64.dmg"> Mac · Intel</a>
         </div>
         <p style="font-size:14px;margin-top:12px;color:var(--muted)">Other options: <a href="https://github.com/github/app/releases/latest/download/GitHub-Copilot-windows-arm64-setup.exe">Windows ARM</a> · <a href="https://github.com/github/app/releases/latest/download/GitHub-Copilot-linux-x64.AppImage">Linux x64</a> · <a href="https://github.com/github/app/releases/latest/download/GitHub-Copilot-linux-arm64.AppImage">Linux ARM</a> · <a href="https://github.com/copilot/download/" target="_blank" rel="noopener">all downloads</a></p>
-        <ul>
-          <li><strong>Windows:</strong> run the <code>.exe</code> and follow the prompts.</li>
-          <li><strong>Mac:</strong> open the <code>.dmg</code> and drag <em>GitHub Copilot</em> into Applications, then open it from Applications.</li>
-        </ul>
         <ol>
-          <li>Open the app and choose <strong>Sign in with GitHub</strong>. Your browser opens.</li>
-          <li>Sign in with the <strong>event account from step D</strong>. If the browser is already signed in to a different account, switch accounts first.</li>
-          <li>Approve the request and return to the app.</li>
+          <li><strong>Windows:</strong> run the <code>.exe</code>. <strong>Mac:</strong> open the <code>.dmg</code>, drag <em>GitHub Copilot</em> to Applications and open it.</li>
+          <li>Choose <strong>Sign in with GitHub</strong> and sign in with the <strong>event account from step A</strong> (switch accounts in the browser first if needed). Approve and return to the app.</li>
         </ol>
         <div class="done">✓ Done when the app shows you're signed in.</div>
       </div>
     </div>
 
-    <div class="step" id="step-f">
-      <div class="letter">F</div>
+    <div class="step" id="step-c">
+      <div class="letter">C</div>
       <div>
-        <h3>Download the workshop ZIP and open the folder</h3>
-        <p>Everything is in one ZIP: the Northstar brief, the eight deals, and the team playbook skill.</p>
-        <p><a class="btn" href="https://github.com/ekyritsi/vibathon-sales-demo/archive/refs/heads/main.zip">⬇ Download workshop ZIP</a></p>
-        <ol>
-          <li>Find <code>vibathon-sales-demo-main.zip</code> in your Downloads.</li>
-          <li><strong>Extract it</strong> (Windows: right-click → <em>Extract All</em>. Mac: double-click). Don't work inside the ZIP.</li>
-          <li>In the app, add a project and choose your <strong>local folder</strong>: the extracted <code>vibathon-sales-demo-main</code>.</li>
-          <li>If the app asks whether you trust the folder, read the prompt and confirm. These are workshop files with fictional data.</li>
-          <li>Start a <strong>new session</strong> in that folder.</li>
-        </ol>
-        <div class="done">✓ Done when you see a chat box in a session for the workshop folder.</div>
+        <h3>Download the Northstar deals in Excel</h3>
+        <p>One workbook: the eight deals on the <strong>Deals</strong> sheet and the company brief on <strong>Company brief</strong>. Open it if you like; you don't need to change anything.</p>
+        <p><a class="btn" href="northstar-deals.xlsx" download>⬇ Download northstar-deals.xlsx</a></p>
       </div>
     </div>
 
-    <div class="phase">Live demo · prompts used by the presenter</div>
+    <div class="phase">Your hands-on build</div>
+
+    <div class="step build" id="step-d">
+      <div class="letter">D</div>
+      <div>
+        <h3>Create the app from the Excel file</h3>
+        <p>In the app, start a <strong>new chat</strong> (not a project). Attach <code>northstar-deals.xlsx</code> with the paperclip or by dragging it into the chat box, paste this prompt and send it. Approve any permission it asks for.</p>
+        <div class="prompt"><button class="copy" type="button">Copy</button><pre>Turn the attached Excel deals into a simple sales dashboard.
+Show the deals, a stage filter, total value and deal count.
+Create one self-contained HTML file and give me a link to open it
+in my browser. Embed the data so Excel isn't needed afterward.
+Don't create a repository, use Git, install anything, or start a server.</pre></div>
+        <p style="margin-top:12px">Click the link it gives you to open the dashboard in your browser, then filter to <strong>Proposal</strong>.</p>
+        <div class="done">✓ Check: all stages <strong>8 deals · $695,000</strong>. Proposal <strong>2 deals · $140,000</strong>.</div>
+        <p style="font-size:14px;color:var(--muted)">If Copilot says it can't read the Excel file: open it, select the rows on the <em>Deals</em> sheet, copy, paste them into the chat and say “use these deals instead of the attachment”.</p>
+      </div>
+    </div>
+
+    <div class="step build" id="step-e">
+      <div class="letter">E</div>
+      <div>
+        <h3>Choose a feature and plan it first</h3>
+        <p>Pick one: <strong>company search box</strong> · <strong>“Big deals” filter</strong> (over $75,000) · <strong>highlight overdue deals</strong> (close date before 1 Dec 2026). Change the first line to your choice.</p>
+        <div class="prompt"><button class="copy" type="button">Copy</button><pre>I want a company search box. Ask me one question about how it
+should work, then propose a short plan. Show the plan in a canvas
+beside this chat if you can. Don't implement yet.</pre></div>
+        <p style="margin-top:12px">Answer its question in plain words, for example “ignore capital letters and match part of a name”. Read the plan: is that what you want? Ask for changes until it is.</p>
+        <div class="done">✓ Done when you have a short plan you agree with, and no code has changed yet.</div>
+      </div>
+    </div>
+
+    <div class="step build" id="step-f">
+      <div class="letter">F</div>
+      <div>
+        <h3>Implement it and reload the browser</h3>
+        <div class="prompt"><button class="copy" type="button">Copy</button><pre>Implement the agreed plan in the same HTML file. Keep the existing
+features working. Give me the link to open the updated file in my
+browser and one check I can try.</pre></div>
+        <p style="margin-top:12px">Open the link again (or reload the browser tab) and try the check it suggests.</p>
+        <div class="done">✓ Check for company search: type <strong>ware</strong> → <strong>2 deals · $115,000</strong> (Litware Labs, Proseware Group). Big deals: <strong>4 deals · $503,000</strong>. Overdue: Wide World Importers is highlighted.</div>
+      </div>
+    </div>
 
     <div class="step build" id="step-g">
       <div class="letter">G</div>
       <div>
+        <h3>Your own idea</h3>
+        <p>Ask for one more change in your own words, for example “add a bar chart of value by stage” or “use Northstar's navy and teal colours”. Plan first if it's bigger than one sentence.</p>
+        <div class="done">✓ Share with a neighbour: what would you build for your own team?</div>
+      </div>
+    </div>
+
+    <p style="font-size:14px;color:var(--muted)">Stuck or no laptop? Use the <a href="fallback/index.html" target="_blank" rel="noopener">ready-made practice dashboard ↗</a> and pair with a neighbour.</p>
+  </div>
+</section>
+
+<section id="desktop">
+  <div class="wrap">
+    <h2>What the presenter shows next: canvas, skill, agents, MCP</h2>
+    <p class="sub">These prompts run in the presenter's workshop folder, which includes a team <strong>skill</strong>. Watch, or try them later: <a href="https://github.com/ekyritsi/vibathon-sales-demo/archive/refs/heads/main.zip">download the workshop ZIP</a>, extract it, and open the folder as a project in the app.</p>
+
+    <div class="phase">Live demo · presenter prompts</div>
+
+    <div class="step build" id="step-p1">
+      <div class="letter">1</div>
+      <div>
         <h3>Build: turn the data into a working app</h3>
-        <p>Paste this into your session and send it. Approve any file permissions it asks for.</p>
+        <p>In the workshop folder, the presenter builds the dashboard from the JSON data with one prompt.</p>
         <div class="prompt"><button class="copy" type="button">Copy</button><pre>Read data/company.md and data/opportunities.json. Build a simple Northstar
 Sales Deal Dashboard from those exact eight records, not invented replacements.
 Show company, value in USD, stage, close date, and next action. Let me filter
@@ -322,8 +335,8 @@ docs/fallback/index.html as a starting point. Leave the source data unchanged.</
       </div>
     </div>
 
-    <div class="step build" id="step-h">
-      <div class="letter">H</div>
+    <div class="step build" id="step-p2">
+      <div class="letter">2</div>
       <div>
         <h3>Canvas: put a meeting brief beside the conversation</h3>
         <p>A <strong>canvas</strong> is a work surface that opens next to the chat, so you can read and edit the result while you talk to Copilot.</p>
@@ -335,8 +348,8 @@ canvas beside this conversation if available. Don't change the dashboard.</pre><
       </div>
     </div>
 
-    <div class="step build" id="step-i">
-      <div class="letter">I</div>
+    <div class="step build" id="step-p3">
+      <div class="letter">3</div>
       <div>
         <h3>Skill: apply the company playbook</h3>
         <p>The workshop files include a <strong>skill</strong>, <code>northstar-pipeline-review</code>: the team's rules, written once and reused by everyone. Check it appears in your session's skills list. If not, start a new session in the same folder.</p>
@@ -349,7 +362,7 @@ if available. Keep the existing stage filter and add-deal form working.</pre></d
       </div>
     </div>
 
-    <p>Built your own copy? <a href="#step-c">Try the same $50,000 deal</a> in your dashboard. With all stages selected, the skill-enhanced version should show <strong>$535,000</strong> Open pipeline and <strong>$273,550</strong> Weighted open forecast.</p>
+    <p>Built your own copy? Add a fictional $50,000 Proposal deal in your dashboard. With all stages selected, the skill-enhanced version should show <strong>$535,000</strong> Open pipeline and <strong>$273,550</strong> Weighted open forecast.</p>
   </div>
 </section>
 
@@ -396,14 +409,16 @@ if available. Keep the existing stage filter and add-deal form working.</pre></d
 <section id="help">
   <div class="wrap">
     <h2>If something gets in the way</h2>
-    <p class="sub">If the desktop app gets in the way, keep going in the browser.</p>
-    <details><summary>The desktop app is blocked or asks for Git</summary><p>Skip the desktop steps and <a href="#steps">do the browser exercise</a>. You can still watch the complete live build.</p></details>
-    <details><summary>The account link says it's expired or doesn't work</summary><p>The link is active from 27 November to 4 December 2026. Ask the presenter for help if you're following along in the app. No account is needed for the browser exercise.</p></details>
-    <details><summary>The app signed me in with my work or personal account</summary><p>Sign out in the app, switch accounts on github.com in your browser, then sign in again with the event account from step D.</p></details>
-    <details><summary>My build is taking a long time</summary><p>Use the <a href="fallback/index.html">practice dashboard</a> while your build runs. If you're offline, open <code>docs/fallback/index.html</code> from the extracted workshop ZIP.</p></details>
-    <details><summary>My numbers don't match the checks</summary><p>In the practice dashboard, reload to reset the data and follow steps B–C again. If you built your own dashboard, ask Copilot to check its Proposal total against the original eight records.</p></details>
-    <details><summary>I don't see the skill in my session</summary><p>Start a new session in the same workshop folder. Skills are discovered when a session starts. If it still doesn't appear, watch the presenter's demo.</p></details>
-    <details><summary>I don't see a canvas</summary><p>Open <code>pipeline-brief.md</code> from the workshop folder normally and watch the presenter's canvas demo.</p></details>
+    <p class="sub">If anything blocks you, pair with a neighbour or use the practice dashboard.</p>
+    <details><summary>Do I need Git or a repository?</summary><p>No. Steps D–G run in a plain chat, not a project, and the prompt tells Copilot not to use Git. The app ships with its own copy of Git for project work, so you don't install it. If the app still asks you to install Git, don't: pair with a neighbour.</p></details>
+    <details><summary>Copilot can't read the Excel file</summary><p>Open the workbook, copy the rows on the <em>Deals</em> sheet, paste them into the chat and say “use these deals instead of the attachment”.</p></details>
+    <details><summary>The link to my dashboard doesn't open</summary><p>Ask Copilot: “Show me the full path of the HTML file.” Then drag that file into a browser window, or ask Copilot to open it in a browser canvas beside the chat.</p></details>
+    <details><summary>The account link says it's expired or doesn't work</summary><p>The link is active from 27 November to 4 December 2026. Ask the presenter for help if you're following along in the app. Pair with a neighbour in the meantime.</p></details>
+    <details><summary>The app signed me in with my work or personal account</summary><p>Sign out in the app, switch accounts on github.com in your browser, then sign in again with the event account from step A.</p></details>
+    <details><summary>My build is taking a long time</summary><p>A first build usually takes 1–3 minutes. Meanwhile, look around the <a href="fallback/index.html">practice dashboard</a>.</p></details>
+    <details><summary>My numbers don't match the checks</summary><p>Ask Copilot: “Check the totals against the eight deals in the Excel file and fix any difference.” Expected: 8 deals · $695,000; Proposal 2 · $140,000.</p></details>
+    <details><summary>I don't see the skill in my session</summary><p>Skills live in a project folder, so they don't appear in a plain chat. In the workshop folder, start a new session. Skills are discovered when a session starts. If it still doesn't appear, watch the presenter's demo.</p></details>
+    <details><summary>I don't see a canvas</summary><p>Ask “show the plan as a Markdown file in the editor canvas”. If that doesn't work, read the plan in the chat; it's the same plan.</p></details>
   </div>
 </section>
 

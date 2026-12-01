@@ -1,29 +1,72 @@
-# Build with Northstar: brief, canvas, playbook
+# Build with Northstar: your own app from Excel
 
-**No coding, downloads, or sign-in required for the browser exercise.**
-
-## Everyone: use the practice dashboard
+**All you need: the GitHub Copilot app and the event account. No coding,
+no repository, no Git commands, nothing else to install.**
 
 You are the sales leadership team at **Northstar Revenue Systems**, a fictional
-software company. Everyone has the same eight opportunities in
-`data/opportunities.json` and the same company brief in `data/company.md`.
+software company. Full steps with copy buttons:
+[attendee page](https://ekyritsi.github.io/vibathon-sales-demo/#steps).
 
-Open the [attendee page](https://ekyritsi.github.io/vibathon-sales-demo/#steps)
-and launch the practice dashboard. Filter to **Proposal**: you should see
-**2 deals, $140,000 total, and $70,000 average**. Pick a deal to discuss.
-Then add a fictional **$50,000 Proposal** deal and check for **3 deals
-and $190,000**. Select **All stages** to see **$745,000**. Reload to reset.
+## A–C. Set up (5 minutes)
 
-## Optional: follow the live build in the Copilot app
+1. Get the event GitHub account (link or QR on the attendee page).
+2. Download the GitHub Copilot app and sign in with that account.
+3. Download [northstar-deals.xlsx](https://ekyritsi.github.io/vibathon-sales-demo/northstar-deals.xlsx).
 
-The presenter will show all three steps. To try them yourself, use the
-[optional setup](https://ekyritsi.github.io/vibathon-sales-demo/#desktop):
-sign in with the event account, download and extract the workshop ZIP, and
-open the extracted folder as a local project. Review any trust request.
-If the app is blocked or asks for Git, skip setup and use the browser exercise.
-Don't install Git for the workshop.
+## D. Create the app
 
-## 1. Build from the shared data
+Start a **new chat** in the app (not a project). Attach the workbook and send:
+
+```text
+Turn the attached Excel deals into a simple sales dashboard.
+Show the deals, a stage filter, total value and deal count.
+Create one self-contained HTML file and give me a link to open it
+in my browser. Embed the data so Excel isn't needed afterward.
+Don't create a repository, use Git, install anything, or start a server.
+```
+
+Open the link. Check: **8 deals, $695,000**; Proposal **2 deals, $140,000**.
+If Copilot can't read the file, copy the rows from the *Deals* sheet and paste
+them into the chat.
+
+## E. Choose a feature and plan it
+
+Options: **company search box**, **"Big deals" filter** (over $75,000), or
+**highlight overdue deals** (close date before 1 December 2026).
+
+```text
+I want a company search box. Ask me one question about how it
+should work, then propose a short plan. Show the plan in a canvas
+beside this chat if you can. Don't implement yet.
+```
+
+Answer its question and adjust the plan until you agree with it.
+
+## F. Implement and reload
+
+```text
+Implement the agreed plan in the same HTML file. Keep the existing
+features working. Give me the link to open the updated file in my
+browser and one check I can try.
+```
+
+Checks: search **ware** gives **2 deals, $115,000**; Big deals gives
+**4 deals, $503,000**; overdue highlights **Wide World Importers**.
+
+## G. Your own idea
+
+Ask for one more change in your own words, such as a chart of value by stage.
+
+---
+
+# Presenter demo: canvas and skill (watch, or try later)
+
+These prompts run in the workshop folder (download the
+[ZIP](https://github.com/ekyritsi/vibathon-sales-demo/archive/refs/heads/main.zip),
+extract it, and open it as a project). They use the JSON copy of the same data
+and the project skill.
+
+## 1. Build from the shared data (presenter)
 
 Paste this into your session:
 

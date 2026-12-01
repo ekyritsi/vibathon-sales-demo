@@ -8,9 +8,15 @@ The Fusion comparison is prepared in advance and shown at the end.
 
 - Confirm the Copilot app and sign-in on the presenter laptop before the day.
 - Share the [attendee page](https://ekyritsi.github.io/vibathon-sales-demo/)
-  ahead of time. Ask everyone to use the browser exercise by default; no
-  setup or sign-in is needed. The event account, app download, and ZIP are
-  available for optional follow-along. Don't ask attendees to install Git.
+  ahead of time. Ask attendees to do setup steps A–C (event account, app,
+  Excel file) before 11:00. The hands-on build D–G runs in a plain chat with
+  the attached Excel file: no project, ZIP, repository or Git commands. The
+  app ships its own Git, so don't ask attendees to install it. Rehearsed on
+  2026-12-01: a standalone chat built the dashboard, planned and added company
+  search with no Git, repo, install or server (8 deals / $695,000; Proposal
+  2 / $140,000; search "ware" 2 / $115,000). Copilot read the xlsx with
+  Python on Mac; if a Windows laptop can't read it, attendees paste the rows.
+  Before the day, also try steps D–F once on a Windows laptop.
 - Rehearse all three [handout](ATTENDEE-HANDOUT.md) steps in your actual app
   build. Confirm the editor canvas and project skill discovery. Start a fresh
   session in the repo if the skill was added after the original session started.
@@ -141,8 +147,8 @@ Model choice is a cost-quality decision we measure, not guess."
 
 | Problem | Response |
 |---|---|
-| ZIP download or desktop app is blocked, or the app asks for Git | Use the browser exercise; no installs or sign-in needed |
-| Plain local folder is unsupported in attendee's build | Use the browser exercise and watch the live build |
+| Desktop app is blocked, or the app asks for Git | Don't install Git; pair with a neighbour or use the practice dashboard |
+| Copilot can't read the attached xlsx | Copy the Deals rows from Excel and paste them into the chat |
 | Skill isn't discovered | Start a new session in that repo; if still absent, presenter demo. Don't call manual file reading skill invocation |
 | Editor canvas unavailable | Open the Markdown file normally and show your prepared canvas screenshot |
 | Slow or broken generation | Label and use your rehearsed example; no live dependency installs |

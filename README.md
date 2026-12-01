@@ -1,23 +1,24 @@
 # Vibathon: build a sales tool with GitHub Copilot
 
-**11:00-11:40 | No coding or installs required for the browser exercise.**
+**11:00-11:40 | Only the Copilot app and the event account. No coding, no Git.**
 
 You are the sales leadership team at **Northstar Revenue Systems**, an entirely
 fictional software company. Watch the presenter build a dashboard, open a
 meeting brief in a canvas, and apply the company's sales playbook. Then use
-the same data to try the dashboard in your browser.
+the same deals in Excel to build your own dashboard in a plain chat, plan a
+feature, implement it and reload the browser.
 
 ## Start here
 
 Open the [attendee page](https://ekyritsi.github.io/vibathon-sales-demo/) and
-start the browser exercise. No account or desktop app is required. If the
-Copilot desktop app already works on your laptop, the attendee page also has
-the optional follow-along steps, event account link, and workshop ZIP.
+follow steps A–G: event account, app download, Excel file, then build →
+plan a feature → implement → reload. No repository, ZIP or Git is needed for
+the hands-on part; the ZIP is only for the presenter's skill demo.
 
 | Resource | Purpose |
 |---|---|
-| [Attendee page](https://ekyritsi.github.io/vibathon-sales-demo/) | Browser exercise, agenda, optional app setup (source: `docs/index.html`) |
-| [Attendee handout](ATTENDEE-HANDOUT.md) | Browser challenge and optional build, canvas, and skill exercises |
+| [Attendee page](https://ekyritsi.github.io/vibathon-sales-demo/) | Setup A–C, hands-on build D–G, agenda, presenter prompts (source: `docs/index.html`) |
+| [Attendee handout](ATTENDEE-HANDOUT.md) | The same hands-on steps in Markdown, plus presenter canvas and skill prompts |
 | [Excel sample data](https://ekyritsi.github.io/vibathon-sales-demo/northstar-deals.xlsx) | Eight fictional deals plus the Northstar company brief; download without cloning |
 | [Company brief](data/company.md) | Fictional business context, brand, and metric definitions |
 | [Shared opportunities](data/opportunities.json) | Eight reusable fictional deals |
