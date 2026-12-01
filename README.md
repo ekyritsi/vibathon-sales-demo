@@ -18,6 +18,7 @@ the optional follow-along steps, event account link, and workshop ZIP.
 |---|---|
 | [Attendee page](https://ekyritsi.github.io/vibathon-sales-demo/) | Browser exercise, agenda, optional app setup (source: `docs/index.html`) |
 | [Attendee handout](ATTENDEE-HANDOUT.md) | Browser challenge and optional build, canvas, and skill exercises |
+| [Excel sample data](https://ekyritsi.github.io/vibathon-sales-demo/northstar-deals.xlsx) | Eight fictional deals plus the Northstar company brief; download without cloning |
 | [Company brief](data/company.md) | Fictional business context, brand, and metric definitions |
 | [Shared opportunities](data/opportunities.json) | Eight reusable fictional deals |
 | [Project skill](.github/skills/northstar-pipeline-review/SKILL.md) | Reusable Northstar pipeline playbook |
