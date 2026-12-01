@@ -8,6 +8,8 @@
   :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --accent:#2f81f7; --green:#3fb950; }
   * { box-sizing: border-box; }
   body { margin:0; font-family: -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--text); }
+  a { color:#80b8ff; }
+  :focus-visible { outline:2px solid #80b8ff; outline-offset:3px; }
   header { padding:24px 32px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; }
   h1 { margin:0; font-size:26px; }
   .sub { color:var(--muted); font-size:14px; }
@@ -17,10 +19,12 @@
   .kpi .label { color:var(--muted); font-size:13px; text-transform:uppercase; letter-spacing:.05em; }
   .kpi .value { font-size:30px; font-weight:700; margin-top:6px; }
   .toolbar { display:flex; gap:12px; align-items:center; margin-bottom:16px; flex-wrap:wrap; }
+  .scroll-hint { display:none; }
   select, input, button { font:inherit; padding:9px 12px; border-radius:8px; border:1px solid var(--border); background:var(--card); color:var(--text); }
-  button.primary { background:var(--green); border-color:var(--green); color:#fff; font-weight:600; cursor:pointer; }
+  button.primary { background:var(--green); border-color:var(--green); color:var(--bg); font-weight:600; cursor:pointer; }
   button.primary:hover { filter:brightness(1.1); }
-  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--border); border-radius:12px; overflow:hidden; }
+  .table-scroll { overflow-x:auto; }
+  table { width:100%; min-width:560px; border-collapse:collapse; background:var(--card); border:1px solid var(--border); }
   th, td { padding:14px 16px; text-align:left; border-bottom:1px solid var(--border); }
   th { color:var(--muted); font-size:13px; text-transform:uppercase; }
   tr:last-child td { border-bottom:none; }
@@ -33,13 +37,18 @@
   dialog input, dialog select { width:100%; }
   .actions { display:flex; justify-content:flex-end; gap:8px; margin-top:20px; }
   .empty { text-align:center; color:var(--muted); padding:32px; }
+  @media (max-width:600px) {
+    header, main { padding:20px 16px; }
+    .scroll-hint { display:block; }
+  }
 </style>
 </head>
 <body>
 <header>
   <div>
-    <h1>📈 Northstar Sales Deal Dashboard</h1>
-    <div class="sub">Fictional demo data — snapshot December 1, 2026 — base app before skill enhancement</div>
+    <p class="sub"><a href="../index.html#steps">Back to the workshop steps</a></p>
+    <h1>Northstar Sales Deal Dashboard</h1>
+    <div class="sub">Practice dashboard · Fictional data as of 1 December 2026 · Reload to reset</div>
   </div>
   <button class="primary" id="addBtn">+ Add opportunity</button>
 </header>
@@ -53,10 +62,13 @@
     <label for="stageFilter">Filter by stage:</label>
     <select id="stageFilter"><option value="All">All stages</option></select>
   </div>
-  <table>
-    <thead><tr><th>Company</th><th style="text-align:right">Deal value</th><th>Stage</th><th>Close date</th><th>Next action</th></tr></thead>
-    <tbody id="rows"></tbody>
-  </table>
+  <p class="sub scroll-hint">Scroll the table to see close dates and next actions.</p>
+  <div class="table-scroll" role="region" aria-label="Opportunities" tabindex="0">
+    <table>
+      <thead><tr><th>Company</th><th style="text-align:right">Deal value</th><th>Stage</th><th>Close date</th><th>Next action</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
 </main>
 
 <dialog id="dlg">

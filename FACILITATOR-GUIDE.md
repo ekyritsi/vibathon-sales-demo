@@ -6,18 +6,19 @@ The Fusion comparison is prepared in advance and shown at the end.
 
 ## Preparation
 
-- Confirm Copilot app installation, account access, and sign-in before the day.
-- Share the attendee page https://ekyritsi.github.io/vibathon-sales-demo/ ahead
-  of time (event account, Git, app, ZIP). No Git installed?
-  Download ZIP, extract, and open the extracted folder as a local workspace.
-  Rehearse this exact path on an attendee-style machine without Git.
+- Confirm the Copilot app and sign-in on the presenter laptop before the day.
+- Share the [attendee page](https://ekyritsi.github.io/vibathon-sales-demo/)
+  ahead of time. Ask everyone to use the browser exercise by default; no
+  setup or sign-in is needed. The event account, app download, and ZIP are
+  available for optional follow-along. Don't ask attendees to install Git.
 - Rehearse all three [handout](ATTENDEE-HANDOUT.md) steps in your actual app
   build. Confirm the editor canvas and project skill discovery. Start a fresh
   session in the repo if the skill was added after the original session started.
 - Verify the skill is listed; when used, show actual invocation evidence.
   A file read or a claim in the answer is not proof of skill invocation.
-- Download and open `fallback/index.html`. It is a base-build fallback with
-  the shared data, not a prebuilt demonstration of the skill.
+- Open the practice dashboard from the attendee page in a signed-out browser.
+  Keep `docs/fallback/index.html` available offline. It has the shared data
+  and base dashboard, not the skill-enhanced forecast.
 - Prepare screenshots of the editor canvas and skill invocation for build or
   feature availability issues. Hide private account information and other work.
 - Prepare two separate, comparable build runs using [MODEL-COMPARISON.md](MODEL-COMPARISON.md).
@@ -39,23 +40,26 @@ same eight deals. We won't paste customer data or connect a CRM."
 
 Explain that the date is fixed at December 1, 2026 so results remain repeatable.
 
-## 11:03-11:09 | Build together
+## 11:03-11:09 | Watch the live build
 
-Paste step 1 from the handout on your screen. Have participants submit the
-same prompt in their own repo folders immediately, rather than waiting until
-your build finishes.
+Paste step 1 from the handout on your screen. Ask the room what information
+they'd need to make a deal decision. Attendees with a working Copilot app can
+submit the same prompt in their own workshop folders; everyone else follows
+your screen and opens the practice dashboard when it's time to try it.
 
 Point out that the brief references files already in the workspace.
 Review expected file permissions. Let the assistant build the root-level
 `index.html`; no attendees need terminal commands or package installations.
 
-If yours takes more than four minutes, show the base fallback while it works.
-Pair attendees with setup problems instead of troubleshooting machines live.
+If yours takes more than four minutes, show the practice dashboard while it
+works. Don't troubleshoot installs live.
 
 ## 11:09-11:14 | Use and challenge the app
 
-Open the generated file by double-clicking. Filter to Proposal: **2 deals,
-$140,000 total, $70,000 average**. Ask: "Which would you discuss first?"
+Open the generated file by double-clicking. Ask the room to open the practice
+dashboard from the attendee page, or use their own generated copy. Filter to
+Proposal: **2 deals, $140,000 total, $70,000 average**. Ask: "Which would you
+discuss first?"
 
 Use the risk notes to compare Fabrikam with Wide World Importers. A
 recommendation needs a reason; the largest deal is not automatically best.
@@ -99,10 +103,11 @@ Use your rehearsed enhanced result if generation is too slow; label it as such.
 
 ## 11:27-11:32 | Test a decision and briefly show the wider app
 
-Have participants add a fictional **$50,000 Proposal** deal with a future
-close date and a non-empty next action. Proposal should now show **3 deals
-and $190,000**. With all stages selected, Open pipeline becomes **$535,000**
-and Weighted open forecast **$273,550**.
+Have participants add a fictional **$50,000 Proposal** deal with a close date
+after the snapshot and a non-empty next action. Proposal should now show
+**3 deals and $190,000**. With all stages selected, the practice dashboard
+shows **$745,000** in all deal value. In the skill-enhanced app, Open pipeline
+becomes **$535,000** and Weighted open forecast **$273,550**.
 
 While they try this, use the short [presenter tour](PRESENTER-TOUR.md) to
 explain a custom agent and an MCP connection. These are presenter-only.
@@ -111,9 +116,9 @@ as expected?"
 
 ## 11:32-11:35 | Two quick shares
 
-Two volunteers get a minute each: show a useful change from the skill and
-one thing they checked. If a number is wrong, acknowledge it rather than
-calling the prototype production-ready.
+Two volunteers get a minute each: share which deal they'd discuss, one number
+they checked, or a useful change they noticed from the skill. If a number is
+wrong, acknowledge it rather than calling the prototype production-ready.
 
 ## 11:35-11:38 | Fusion versus single model
 
@@ -128,17 +133,16 @@ If actual billing isn't available, we say so."
 
 ## 11:38-11:40 | Close
 
-Say: "You supplied context, used the result, and applied a repeatable playbook.
-Copilot helped implement it. A canvas made the output easier to work with.
+Say: "You used a dashboard to make a sales decision and saw how a reusable
+playbook changes the result. A canvas made the brief easier to work with.
 Model choice is a cost-quality decision we measure, not guess."
 
 ## If something blocks the flow
 
 | Problem | Response |
 |---|---|
-| Download unavailable | Use the approved ZIP shared before the session or pair up |
-| No Git | Extract the ZIP and open that local folder; don't install Git live |
-| Plain local folder is unsupported in attendee's build | Pair with a working setup; don't promise unavailable support |
+| ZIP download or desktop app is blocked, or the app asks for Git | Use the browser exercise; no installs or sign-in needed |
+| Plain local folder is unsupported in attendee's build | Use the browser exercise and watch the live build |
 | Skill isn't discovered | Start a new session in that repo; if still absent, presenter demo. Don't call manual file reading skill invocation |
 | Editor canvas unavailable | Open the Markdown file normally and show your prepared canvas screenshot |
 | Slow or broken generation | Label and use your rehearsed example; no live dependency installs |

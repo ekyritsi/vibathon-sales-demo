@@ -1,31 +1,30 @@
 # Vibathon: build a sales tool with GitHub Copilot
 
-**11:00-11:40 | No coding required.**
+**11:00-11:40 | No coding or installs required for the browser exercise.**
 
 You are the sales leadership team at **Northstar Revenue Systems**, an entirely
-fictional software company. Start with the same data, build a dashboard, see a
-meeting brief in a canvas, then apply a skill with the company's sales rules.
+fictional software company. Watch the presenter build a dashboard, open a
+meeting brief in a canvas, and apply the company's sales playbook. Then use
+the same data to try the dashboard in your browser.
 
 ## Start here
 
-**Attendee page (setup A–Z, account link, app download):**
-https://ekyritsi.github.io/vibathon-sales-demo/
-
-Open [ATTENDEE-HANDOUT.md](ATTENDEE-HANDOUT.md). Clone the repo if you already
-have Git, or use **Code > Download ZIP**, extract, and open that folder in the
-Copilot app. No Git installation or terminal commands are required for attendees.
+Open the [attendee page](https://ekyritsi.github.io/vibathon-sales-demo/) and
+start the browser exercise. No account or desktop app is required. If the
+Copilot desktop app already works on your laptop, the attendee page also has
+the optional follow-along steps, event account link, and workshop ZIP.
 
 | Resource | Purpose |
 |---|---|
-| [Attendee page](https://ekyritsi.github.io/vibathon-sales-demo/) | Event account, Git, app download, workshop steps (source: `docs/index.html`) |
-| [Attendee handout](ATTENDEE-HANDOUT.md) | Three-step build, canvas, and skill exercise |
+| [Attendee page](https://ekyritsi.github.io/vibathon-sales-demo/) | Browser exercise, agenda, optional app setup (source: `docs/index.html`) |
+| [Attendee handout](ATTENDEE-HANDOUT.md) | Browser challenge and optional build, canvas, and skill exercises |
 | [Company brief](data/company.md) | Fictional business context, brand, and metric definitions |
 | [Shared opportunities](data/opportunities.json) | Eight reusable fictional deals |
 | [Project skill](.github/skills/northstar-pipeline-review/SKILL.md) | Reusable Northstar pipeline playbook |
 | [Facilitator guide](FACILITATOR-GUIDE.md) | Forty-minute run of show and preparation |
 | [Presenter tour](PRESENTER-TOUR.md) | Show skills, agents, MCP, and the editor canvas |
 | [Model comparison](MODEL-COMPARISON.md) | Fair Fusion vs single-model rehearsal and usage prompts |
-| [Fallback dashboard](fallback/index.html) | Offline base app, before the skill enhancement |
+| [Practice dashboard](https://ekyritsi.github.io/vibathon-sales-demo/fallback/) | Interactive base app; open `docs/fallback/index.html` from the ZIP for offline use |
 
 ## Shared checks
 

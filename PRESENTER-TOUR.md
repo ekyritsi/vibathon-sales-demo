@@ -1,9 +1,9 @@
 # Presenter cues: playbook, specialist, connection, work surface
 
-Skills and canvases are now real steps in the
-[attendee exercise](ATTENDEE-HANDOUT.md), not just a feature tour.
-Keep the remaining agent/MCP explanation to two minutes while participants
-try adding a deal at 11:27.
+Show skills and canvases during the live build. Attendees with a working
+Copilot app can follow the same steps in the [handout](ATTENDEE-HANDOUT.md).
+Keep the agent/MCP explanation to two minutes while everyone tries adding
+a deal in their dashboard at 11:27.
 
 ## Skill: the reusable playbook (during step 3)
 
@@ -13,8 +13,8 @@ Say: "We don't want to redefine open pipeline and attention flags every time.
 The skill packages that playbook. It supplies guidance, not new model training."
 
 Point to the $248,550 weighted open forecast and explain the probabilities
-are fictional assumptions. The skill is already included when they download
-the repo; no marketplace or package installation is needed. It may also be
+are fictional assumptions. The skill comes in the optional workshop ZIP;
+no marketplace or package installation is needed. It may also be
 selected automatically if the assistant judges it relevant. Don't claim a
 strict no-skill baseline for step 1 unless you actually checked the invocation.
 

@@ -1,21 +1,27 @@
 # Build with Northstar: brief, canvas, playbook
 
-**No coding or terminal commands. Three short steps, not a prompt-writing lesson.**
+**No coding, downloads, or sign-in required for the browser exercise.**
 
-## Before the session: get your own working folder
-
-Open the shared repository on GitHub. Clone it using your normal workflow if
-you already have Git. **No Git installed? Use Code > Download ZIP**, extract
-the ZIP, and open the extracted folder in the Copilot app as a local workspace.
-Review any repository trust request before proceeding. Don't work inside the ZIP.
-
-Full setup (event GitHub account, Git, Copilot app download, sign-in) is on the
-attendee page: https://ekyritsi.github.io/vibathon-sales-demo/. If setup is
-blocked, pair with a neighbor.
+## Everyone: use the practice dashboard
 
 You are the sales leadership team at **Northstar Revenue Systems**, a fictional
 software company. Everyone has the same eight opportunities in
 `data/opportunities.json` and the same company brief in `data/company.md`.
+
+Open the [attendee page](https://ekyritsi.github.io/vibathon-sales-demo/#steps)
+and launch the practice dashboard. Filter to **Proposal**: you should see
+**2 deals, $140,000 total, and $70,000 average**. Pick a deal to discuss.
+Then add a fictional **$50,000 Proposal** deal and check for **3 deals
+and $190,000**. Select **All stages** to see **$745,000**. Reload to reset.
+
+## Optional: follow the live build in the Copilot app
+
+The presenter will show all three steps. To try them yourself, use the
+[optional setup](https://ekyritsi.github.io/vibathon-sales-demo/#desktop):
+sign in with the event account, download and extract the workshop ZIP, and
+open the extracted folder as a local project. Review any trust request.
+If the app is blocked or asks for Git, skip setup and use the browser exercise.
+Don't install Git for the workshop.
 
 ## 1. Build from the shared data
 
@@ -31,7 +37,7 @@ Label the total "All deal value" when all stages are selected.
 Embed the data in a single self-contained index.html in this folder so I can
 double-click it to open it. No external services, dependencies, server, Git
 commands, or runtime fetch of local JSON files. Don't use
-fallback/index.html as a starting point. Leave the source data unchanged.
+docs/fallback/index.html as a starting point. Leave the source data unchanged.
 ```
 
 Review any requested file permissions. Open the new root-level `index.html`
