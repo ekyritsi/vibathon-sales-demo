@@ -83,18 +83,34 @@ Run B: [paste recorded snapshot and check results]
 
 ## Show this table at 11:35
 
-Populate only from your recorded runs. Leave unknown fields as "unavailable".
+Recorded on 2026-12-01 from two fresh copies of repository revision `fa7b480`,
+running step 1's build prompt in autopilot. Usage comes from the app's local
+per-call usage records (`assistant_usage_events`) for each session's first turn.
 
 | Evidence | Run A: Fusion | Run B: named single model |
 |---|---|---|
-| Exact picker label and tier | Not yet measured | Not yet measured |
-| Repository revision / task scope | Not yet measured | Not yet measured |
-| Initial build elapsed time | Not yet measured | Not yet measured |
-| Recorded usage and units | Not yet measured | Not yet measured |
-| Billed credits / actual charge, if available | Unavailable until evidenced | Unavailable until evidenced |
-| Child-agent usage included? | Unknown | Unknown |
-| Same outcome checks passed? | Not yet checked | Not yet checked |
-| Retries or manual interventions | Not yet recorded | Not yet recorded |
+| Picker selection | Auto, Fusion tier **High** (`hydrafusion`) | **Claude Haiku 4.5** |
+| Model calls recorded | 9, all `claude-opus-5.5` (medium reasoning) | 5, `claude-haiku-4.5` |
+| Task scope | Step 1 build prompt to initial answer | Same |
+| Elapsed time (first to last model call) | ~84 s | ~61 s |
+| Output tokens | 7,634 | 6,840 |
+| Input tokens (of which cache reads) | 818,337 (722,648) | 322,814 (249,372) |
+| Recorded usage, AI units (`total_nano_aiu` ÷ 10⁹) | **54.29** | **15.09** |
+| Billed credits / actual charge | Unavailable | Unavailable |
+| Child-agent usage | None recorded | None recorded |
+| Same outcome checks passed? | Yes: 8 records; Proposal 2 / $140,000 / $70,000; +$50,000 → 3 / $190,000; no external requests or console errors | Yes, same results |
+| Retries or manual interventions | None | None |
 
-Say: "These are two observed runs of the same task. Where actual billing isn't
-exposed, I can show recorded usage, but I can't honestly call it a dollar cost."
+Observed tradeoff: on this simple, well-specified task, Fusion recorded about
+**3.6× the AI units** of Haiku, and both passed the same checks. Fusion's page
+had an inline add form and a "prototype, not a forecast" note; Haiku's used stage
+buttons and highlighted an overdue close date and missing next action.
+One pair of runs is a demo observation, not a benchmark. AI units are the app's
+recorded usage measure, not dollars.
+
+Screenshots: [Run A](docs/model-comparison/run-a-fusion.png) ·
+[Run B](docs/model-comparison/run-b-haiku.png)
+
+Say: "Same brief, same data, same checks. The bigger setup used more than three
+times the recorded usage here. For a simple, clear task, a lighter model can be
+enough; save the heavier option for harder, ambiguous work."
