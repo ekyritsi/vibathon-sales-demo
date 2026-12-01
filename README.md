@@ -1,19 +1,20 @@
 # Vibathon: build a sales tool with GitHub Copilot
 
-**11:00-11:40 | Only the Copilot app and the event account. No coding, no Git.**
+**11:00-11:40 | Copilot app, event account, desktop Chrome or Edge. No coding, no Git.**
 
 You are the sales leadership team at **Northstar Revenue Systems**, an entirely
-fictional software company. Watch the presenter build a dashboard, open a
-meeting brief in a canvas, and apply the company's sales playbook. Then use
-the same deals in Excel to build your own dashboard in a plain chat, plan a
-feature, implement it and reload the browser.
+fictional software company. Its opportunities live in Excel. Build your own
+app in a plain chat to browse, monitor and add opportunities saved to a workbook
+copy. Add overdue highlighting, then plan your next idea in a canvas.
+Watch the presenter create a personal skill and give a one-minute MCP tour.
 
 ## Start here
 
 Open the [attendee page](https://ekyritsi.github.io/vibathon-sales-demo/) and
-follow steps A–G: event account, app download, Excel file, then build →
-plan a feature → implement → reload. No repository, ZIP or Git is needed for
-the hands-on part; the ZIP is only for the presenter's skill demo.
+follow steps A-G: event account, app download, Excel file, then build ->
+add and save -> overdue feature -> plan a new idea in canvas. Select
+**Fusion Standard** in the model picker. No repository, ZIP, Git commands
+or server is needed, including for the personal-skill demo.
 
 | Resource | Purpose |
 |---|---|
@@ -22,11 +23,12 @@ the hands-on part; the ZIP is only for the presenter's skill demo.
 | [Excel sample data](https://ekyritsi.github.io/vibathon-sales-demo/northstar-deals.xlsx) | Eight fictional deals plus the Northstar company brief; download without cloning |
 | [Company brief](data/company.md) | Fictional business context, brand, and metric definitions |
 | [Shared opportunities](data/opportunities.json) | Eight reusable fictional deals |
-| [Project skill](.github/skills/northstar-pipeline-review/SKILL.md) | Reusable Northstar pipeline playbook |
+| [Create a personal skill](https://ekyritsi.github.io/vibathon-sales-demo/#skill) | Copyable creation and invocation prompts; local to each laptop |
+| [Original project skill](.github/skills/northstar-pipeline-review/SKILL.md) | Optional repo-based playbook; not required for this run |
 | [Facilitator guide](FACILITATOR-GUIDE.md) | Forty-minute run of show and preparation |
-| [Presenter tour](PRESENTER-TOUR.md) | Show skills, agents, MCP, and the editor canvas |
-| [Model comparison](MODEL-COMPARISON.md) | Fair Fusion vs single-model rehearsal and usage prompts |
-| [Practice dashboard](https://ekyritsi.github.io/vibathon-sales-demo/fallback/) | Interactive base app; open `docs/fallback/index.html` from the ZIP for offline use |
+| [Presenter tour](PRESENTER-TOUR.md) | Talk track for the build, canvas, personal skill and MCP |
+| [Model comparison](MODEL-COMPARISON.md) | Recorded Fusion Standard vs Haiku prototype comparison, not the Excel-saving build |
+| [Practice dashboard](https://ekyritsi.github.io/vibathon-sales-demo/fallback/) | Backup in-memory app; does not save to Excel |
 
 ## Shared checks
 
@@ -34,11 +36,16 @@ Use the fixed **December 1, 2026** snapshot date for analysis, not today's date.
 The eight deals total **$695,000** (including Closed Won), with **$485,000**
 open. Proposal contains **$140,000** across two deals.
 
-The skill adds a weighted open forecast of **$248,550** and flags **NS-006**
-(overdue) and **NS-007** (no next action). These are workshop rules, not a
-production forecast.
+After adding a $50,000 Proposal deal: **9 deals / $745,000** total;
+**3 / $190,000** Proposal; **$535,000** open pipeline. Verify it remains
+after refresh and reselecting the same workbook copy.
 
-Use only fictional data. No CRM connections, cloud deployment, extra packages,
-or server are needed for the core exercise. Canvas availability and skill
-discovery depend on the app build; rehearse first. The model comparison is a
-presenter-led, pre-recorded comparison, not another setup task for participants.
+Overdue highlighting flags **NS-006**, not Closed Won. The personal review
+skill additionally flags **NS-007** (no next action) on the original workbook.
+The older project skill also calculates a weighted forecast; that is not
+part of the required hands-on run.
+
+Use only fictional data and workbook copies. Close Excel before browser saves.
+Internet is needed for Copilot and may be needed for the generated app's Excel
+library. No live CRM, cloud deployment or package installation is required.
+Canvas availability and skill discovery depend on the app build; rehearse first.

@@ -1,4 +1,4 @@
-# Presenter demo: Fusion versus a single model
+# Presenter demo: Fusion Standard versus Haiku
 
 **Question:** "What did this task consume, and was the result useful?"
 
@@ -15,7 +15,8 @@ assume the cheaper run is the better result, or that Fusion must be better.
    run B. Record the exact labels and Fusion tier, not just "simple model".
    A chat prompt cannot be relied on to switch the session's model.
 3. Keep task prompt, permissions, tools, skill availability, and working mode
-   the same. Paste step 1's build prompt from `ATTENDEE-HANDOUT.md` into both.
+   the same. Send an identical build prompt to both. The current handout builds
+   an Excel-saving app; do not compare that with a snapshot-prototype run.
 4. Define the measurement boundary as **submission of that build prompt to
    completion of the initial answer**, before any inspection or follow-up.
    Record start/end times and initial usage immediately. Include any
@@ -29,8 +30,8 @@ assume the cheaper run is the better result, or that Fusion must be better.
 6. Save the two session IDs, outputs, and exact usage snapshots in your own
    demo notes. Don't commit private usage or billing exports to the workshop repo.
 
-This compares the **base build only**, not the later canvas or skill requests.
-If comparing the complete exercise, repeat all three steps for both and measure
+This compares the **base build only**, not the later feature, canvas or skill requests.
+If comparing the complete exercise, repeat the same steps for both and measure
 the same complete scope. Never compare a whole Fusion session with one
 single-model request. One pair of runs is a demo observation, not a benchmark;
 cache state, routing, tool choices, and service conditions can affect results.
@@ -81,7 +82,61 @@ Run A: [paste recorded snapshot and check results]
 Run B: [paste recorded snapshot and check results]
 ```
 
-## Show this table at 11:35
+## Current comparison: Fusion Standard, recorded 1 December 2026
+
+Two fresh standalone chats received the same existing Excel workbook and the
+same prompt to create a self-contained snapshot dashboard with filtering,
+metrics and an add-opportunity form. The prompt explicitly said this was a
+prototype and not to claim Excel write-back. These runs **do not measure the
+current handout's Excel-saving app**, subsequent features or skill creation.
+
+The presenter selected Fusion Standard in the first chat's picker before the
+prompt. Its routing event described a Copilot Fusion selection and a single
+chosen model. The internal configuration used `auto` / `balance`; those are
+implementation labels, not a claim that the presenter selected a separate
+Auto product mode.
+
+Usage below comes from local `assistant_usage_events` for each initial user
+turn (`turn_index = 0`). It includes each run's own implementation and checks,
+but excludes subsequent turns and independent presenter checks. No child
+agents were used. A later empty Haiku follow-up consumed another 2.38 AI units;
+that is excluded from both initial-build totals and must not be hidden if
+showing whole-session usage.
+
+| Evidence | Fusion Standard | Claude Haiku 4.5 |
+|---|---|---|
+| Model used | GPT-6.1 Terra | Claude Haiku 4.5 |
+| Model calls | 11 | 6 |
+| Input tokens (including cache reads) | 691,696 | 395,049 |
+| Cache-read tokens | 624,050 | 319,204 |
+| Output tokens | 7,115 | 7,971 |
+| Recorded AI units (`total_nano_aiu` / 10^9) | **10.5928725** | **16.65729** |
+| Billed credits / actual charge | Unavailable | Unavailable |
+| Original totals, Proposal filter, +$50,000 Proposal | Passed | Passed |
+| Blank next action for NS-007 | Preserved as missing | Invented "Legal review pending" |
+| Saves to Excel | No; snapshot prototype | No; snapshot prototype |
+
+Independent browser checks confirmed both showed 8 deals / $695,000, Proposal
+2 / $140,000, and then Proposal 3 / $190,000 after adding $50,000.
+The source workbook has a blank next action for NS-007.
+
+Observed result: Fusion Standard recorded about **36.4% fewer AI units** in
+this pair, and preserved the blank field. Neither app should be described as
+equally correct in all respects. This is one observation, not a benchmark,
+guaranteed saving or comparison of actual billed credits.
+
+Say: "Same brief, same workbook. Fusion Standard used fewer recorded AI units
+in this example, and we also checked data fidelity. We measure the result,
+not assume it from the model name."
+
+Fusion Standard selects one model per task and balances cost, quality and
+latency. See [GitHub's Fusion documentation](https://docs.github.com/en/copilot/concepts/models/copilot-fusion).
+
+## Historical comparison: Fusion High, not the current demo
+
+The following earlier run used **High**, not Standard, and a different prompt
+and data-input method. Keep it as historical evidence only. Do not mix its
+numbers or screenshots into the current comparison.
 
 Recorded on 2026-12-01 from two fresh copies of repository revision `fa7b480`,
 running step 1's build prompt in autopilot. Usage comes from the app's local

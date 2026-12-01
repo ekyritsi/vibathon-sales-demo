@@ -1,64 +1,82 @@
-# Presenter cues: playbook, specialist, connection, work surface
+# Presenter talk track: build, canvas, skill, MCP
 
-Show skills and canvases during the live build. Attendees with a working
-Copilot app can follow the same steps in the [handout](ATTENDEE-HANDOUT.md).
-Keep the agent/MCP explanation to two minutes while everyone tries adding
-a deal in their dashboard at 11:27.
+Use the [attendee page](https://ekyritsi.github.io/vibathon-sales-demo/) for
+the prompts and the [facilitator guide](FACILITATOR-GUIDE.md) for timings.
+Everyone builds separately in a plain chat; no shared app or repository.
 
-## Skill: the reusable playbook (during step 3)
+## While the app builds
 
-Show `.github/skills/northstar-pipeline-review/SKILL.md`, then its actual use.
+"We work for a fictional company that keeps its opportunities in Excel.
+I want an app to browse them, monitor the pipeline and add new deals.
+I'm describing the business outcome, not writing code."
 
-Say: "We don't want to redefine open pipeline and attention flags every time.
-The skill packages that playbook. It supplies guidance, not new model training."
+Point out Fusion Standard, the attached workbook, and permission requests.
+The app must be checked: browse, filter, add and save. Use a workbook copy;
+select it in desktop Chrome/Edge and verify the new deal after refresh.
 
-Point to the $248,550 weighted open forecast and explain the probabilities
-are fictional assumptions. The skill comes in the optional workshop ZIP;
-no marketplace or package installation is needed. It may also be
-selected automatically if the assistant judges it relevant. Don't claim a
-strict no-skill baseline for step 1 unless you actually checked the invocation.
+## While overdue highlighting is added
 
-## Canvas: the shared work surface (during step 2)
+"This is a business rule: show open deals past their close date.
+We don't want to flag deals we've already won. We also don't want our new
+feature to break adding opportunities or saving to Excel."
 
-Use the editor canvas to show the repository's generated `pipeline-brief.md`
-beside Chat. Ask whether its recommendation follows from the records.
+Check NS-006 is overdue; Adventure Works is not. Use 1 December 2026.
 
-Say: "Chat is where we discuss; the canvas is where we work with the result."
+## Canvas: the work surface beside the conversation
 
-The prompt asks for a real repository-backed editor canvas. It does not need
-a local server. An external browser displaying `index.html` is not a canvas.
-If the editor is unavailable, state that and use your prepared screenshot.
+"A canvas is a work surface beside our conversation with Copilot.
+Instead of scrolling through chat, we can see and review something we're
+working on: this plan, a document, or a preview of an app.
+Here, we can discuss the plan and change our minds before building."
 
-## Agent: the specialist (one minute at 11:27)
+Have everyone plan their new idea, not implement it yet. The example is a
+Sales meeting view of five upcoming open deals with the nearest close dates.
+Show `change-plan.md` in an editor canvas. Ask what they would change.
+An external browser is not a canvas. If unavailable, read the plan in chat.
 
-Show one available custom agent's role and instructions in your actual app.
-If none is available, use a real, safely cropped screenshot from rehearsal
-or just explain the concept without implying one is configured.
+## Skill: three moments, presenter demo
 
-Say: "An agent can work toward a goal with tools it is allowed to use. A
-custom agent specializes the assistant's role, instructions, and tool choices.
-Think of a reviewer checking a proposal. A skill is the playbook; the agent
-is the specialist that can use it."
+1. Send the create-skill prompt. Say: "We don't want to explain company rules
+   every time. We're saving them as a reusable playbook called a skill.
+   No app changes yet, just instructions."
+2. Point to the rule excluding Closed Won, and to never inventing missing
+   information. Say: "This isn't training a new model. It's instructions
+   Copilot can load for this job."
+3. In a fresh chat on the same laptop, attach the original workbook and ask
+   to use `northstar-sales-review`. Say: "The workbook supplies the facts;
+   the skill tells Copilot how to review them."
 
-Don't launch a separate agent task or add setup requirements for attendees.
+Show actual invocation, then check NS-006 overdue and NS-007 missing a next
+action. The skill lives in the presenter's personal Copilot skills folder,
+not in the HTML app. It is not automatically shared with the audience.
+Attendees may optionally create their own local copies.
 
-## MCP: the connection (one minute at 11:28)
+Close: "A prompt asks for something once. A skill packages a repeatable way
+of doing it."
 
-Show a safe, already configured connection's tool descriptions, not its
-credentials or business data. A screenshot is enough.
+## MCP: one minute, no new build
 
-Say: "Model Context Protocol is a standard way for AI apps to work with tools
-and data offered by connected servers. Think of an approved business-system
-integration. Today's JSON is local sample data, not MCP and not a live CRM."
+Show the connections area or a safe screenshot, not credentials or business data.
 
-MCP is not a permission grant or necessarily read-only. Authentication,
-permissions, policy, and required approvals still apply. A connection available
-to Copilot does not automatically become part of the HTML dashboard. Don't
-connect an account, query real company data, or install anything live.
+"Today we used Excel. MCP is a standard way for Copilot to connect to tools
+such as an approved CRM, subject to your permissions. A skill supplies the
+playbook; MCP provides access to tools and data. We're not connecting real
+company data today."
 
-## Model choice: the measured tradeoff (11:35)
+No live authentication, installations or real-data queries. MCP is not a
+permission grant or necessarily read-only. An MCP connection in Copilot does
+not automatically connect the generated app to a CRM.
 
-Use [MODEL-COMPARISON.md](MODEL-COMPARISON.md) to show recorded Fusion and
-single-model runs. The assistant cannot reliably change the model by being
-asked in a prompt; select it in the app first. Do not equate an internal
-weighted cost score with credits or currency.
+## Recorded model comparison, if shown
+
+Use [MODEL-COMPARISON.md](MODEL-COMPARISON.md): Fusion **Standard**, not the
+earlier High run. Standard used 10.59 AI units versus Haiku's 16.66 in this
+pair, around 36% fewer. Core UI checks passed for both, but Haiku invented a
+next action. These runs built snapshot prototypes, not the Excel-saving app.
+Don't call AI units credits or money or promise a universal saving.
+
+## Close
+
+"You turned Excel opportunities into a working app, added a feature and
+reviewed a new idea in a canvas, without writing code. What would you build
+for your team?"

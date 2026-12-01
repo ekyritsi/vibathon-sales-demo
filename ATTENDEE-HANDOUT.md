@@ -1,139 +1,164 @@
-# Build with Northstar: your own app from Excel
+# Northstar Vibathon: Excel to a working sales app
 
-**All you need: the GitHub Copilot app and the event account. No coding,
-no repository, no Git commands, nothing else to install.**
+**11:00-11:40 | No coding, repository, Git commands or server.**
 
-You are the sales leadership team at **Northstar Revenue Systems**, a fictional
-software company. Full steps with copy buttons:
-[attendee page](https://ekyritsi.github.io/vibathon-sales-demo/#steps).
+Everyone works separately on their own laptop. Use the Copilot app, your event
+account and desktop **Chrome or Edge**. Internet is needed for Copilot; the
+generated app may also need it to load an Excel library.
 
-## A–C. Set up (5 minutes)
+The [attendee page](https://ekyritsi.github.io/vibathon-sales-demo/#steps)
+has all downloads, the event account link and QR, and copyable prompts.
 
-1. Get the event GitHub account (link or QR on the attendee page).
-2. Download the GitHub Copilot app and sign in with that account.
-3. Download [northstar-deals.xlsx](https://ekyritsi.github.io/vibathon-sales-demo/northstar-deals.xlsx).
+## A-C. Get ready
 
-## D. Create the app
+1. Get your session credentials from the event account link on the attendee
+   page. Keep them private.
+2. [Download the Copilot app](https://github.com/github/app#install), sign in
+   with the event account, and select **Copilot Fusion > Fusion Standard**
+   in the model picker. No need to install Git.
+3. [Download northstar-deals.xlsx](https://ekyritsi.github.io/vibathon-sales-demo/northstar-deals.xlsx).
+   Keep the original unchanged. Make a working copy named
+   `northstar-my-demo.xlsx` and close it in Excel before the browser app saves.
+   Excel itself is not required.
 
-Start a **new chat** in the app (not a project). Attach the workbook and send:
+## D. Build the app
 
-```text
-Turn the attached Excel deals into a simple sales dashboard.
-Show the deals, a stage filter, total value and deal count.
-Create one self-contained HTML file and give me a link to open it
-in my browser. Embed the data so Excel isn't needed afterward.
-Don't create a repository, use Git, install anything, or start a server.
-```
-
-Open the link. Check: **8 deals, $695,000**; Proposal **2 deals, $140,000**.
-If Copilot can't read the file, copy the rows from the *Deals* sheet and paste
-them into the chat.
-
-## E. Choose a feature and plan it
-
-Options: **company search box**, **"Big deals" filter** (over $75,000), or
-**highlight overdue deals** (close date before 1 December 2026).
+Start a **new chat**, not a project. Attach the workbook and send:
 
 ```text
-I want a company search box. Ask me one question about how it
-should work, then propose a short plan. Show the plan in a canvas
-beside this chat if you can. Don't implement yet.
+I work for Northstar, a fictional company that tracks sales opportunities in Excel.
+
+Build me an interactive app that opens the attached workbook so I can browse
+and filter opportunities, see pipeline totals, and add a new opportunity.
+When I add one, save it to a workbook I choose, with my permission.
+Preserve the existing sheets and data. Never invent missing information.
+Distinguish total deal value from open pipeline, which excludes Closed Won.
+
+Run the app in desktop Chrome or Edge without a server, Git or installing
+anything. Tell me if it needs an internet connection or cannot safely save
+to Excel. Give me a link to open it and simple steps to test it with a copy
+of the workbook.
 ```
 
-Answer its question and adjust the plan until you agree with it.
+Open the generated app in Chrome or Edge. Use its open-file control to select
+your working copy. Attaching Excel to Copilot does not give the browser
+permission to edit it.
 
-## F. Implement and reload
+Check: **8 deals, $695,000 total**; Proposal **2 deals, $140,000**;
+open pipeline **$485,000**.
+
+## E. Add a deal and check saving
+
+Add **Demo Company**, **$50,000**, stage **Proposal**, close date
+**20 January 2027**, next action **Send proposal**. Use a new unique ID if asked.
+Allow the browser to edit your working copy.
+
+Refresh, select the same workbook copy again if needed, and confirm the deal
+remains. If you have Excel, inspect the saved row there too, then close it.
+
+Check: **9 deals, $745,000 total**; Proposal **3 deals, $190,000**;
+open pipeline **$535,000**. If the deal disappears, ask Copilot to fix saving
+before continuing. An on-screen update is not proof of a workbook save.
+
+## F. Everyone adds overdue highlighting
+
+In the same chat, send:
 
 ```text
-Implement the agreed plan in the same HTML file. Keep the existing
-features working. Give me the link to open the updated file in my
-browser and one check I can try.
+Add overdue highlighting to the app. For this workshop, use 1 December
+2026 as the review date. Highlight open opportunities whose close date
+is before that date. Exclude Closed Won and show an "Overdue" text label,
+not just a colour.
+
+Keep browsing, filtering, adding opportunities and saving to Excel working.
+Do not change any workbook data just to add this highlighting.
+Give me the updated app link and a check to try.
 ```
 
-Checks: search **ware** gives **2 deals, $115,000**; Big deals gives
-**4 deals, $503,000**; overdue highlights **Wide World Importers**.
+Reload and reconnect your working copy if necessary. **Wide World Importers
+(NS-006)** should be overdue. **Adventure Works** is not flagged: it is Closed Won.
 
-## G. Your own idea
+## G. Your next idea: plan only, shown in canvas
 
-Ask for one more change in your own words, such as a chart of value by stage.
+Choose a feature:
 
----
+- **Sales meeting view:** five upcoming open opportunities with the nearest close dates.
+- **Company search:** case-insensitive, partial company-name matching.
+- **Big deals:** opportunities over $75,000.
+- **Pipeline chart:** open opportunity value by stage.
+- **Upcoming closes:** open deals closing in the next 30 days from the workshop review date.
+- **Needs attention:** overdue open deals and open deals without a next action.
 
-# Presenter demo: canvas and skill (watch, or try later)
-
-These prompts run in the workshop folder (download the
-[ZIP](https://github.com/ekyritsi/vibathon-sales-demo/archive/refs/heads/main.zip),
-extract it, and open it as a project). They use the JSON copy of the same data
-and the project skill.
-
-## 1. Build from the shared data (presenter)
-
-Paste this into your session:
+Paste this example, or change its first sentence:
 
 ```text
-Read data/company.md and data/opportunities.json. Build a simple Northstar
-Sales Deal Dashboard from those exact eight records, not invented replacements.
-Show company, value in USD, stage, close date, and next action. Let me filter
-by stage or see all stages, and add a fictional deal using a form.
-Show total value, count, and average for the deals currently on screen.
-Label the total "All deal value" when all stages are selected.
-Embed the data in a single self-contained index.html in this folder so I can
-double-click it to open it. No external services, dependencies, server, Git
-commands, or runtime fetch of local JSON files. Don't use
-docs/fallback/index.html as a starting point. Leave the source data unchanged.
+I want a Sales meeting view that shows the five upcoming open opportunities
+with the nearest close dates. Use 1 December 2026 as the review date.
+
+Create a short plan in change-plan.md and show it in the editor canvas
+beside this chat if available. Explain what will change and how we can test it.
+Do not implement the feature or change the app or Excel workbook yet.
 ```
 
-Review any requested file permissions. Open the new root-level `index.html`
-by double-clicking it. Filter to **Proposal**: you should see **2 deals,
-$140,000 total, and $70,000 average**. Which would you prioritize?
+A **canvas** is a work surface beside the conversation. Discuss the plan and
+ask for revisions before building. If canvas is unavailable, read the plan in
+chat and watch the presenter's example.
 
-## 2. See a canvas: a brief beside the conversation
-
-Paste:
+After the session, when you approve the plan:
 
 ```text
-Using the original data/opportunities.json and data/company.md, write a
-short pipeline-brief.md for our sales meeting: summarize the pipeline and
-recommend one deal to discuss, citing its ID. Open that file in the editor
-canvas beside this conversation if available. Don't change the dashboard.
+Implement the agreed plan. Keep browsing, filtering, adding opportunities
+and saving to Excel working. Give me the updated app link and explain how
+to test the new feature. Do not change the workbook except when I use
+the app to save an opportunity.
 ```
 
-Look at the brief beside Chat. Is the recommendation supported by the data?
-This editor canvas does not require a web server. If canvas is unavailable
-in your build, open `pipeline-brief.md` normally and watch the presenter demo.
+## Presenter demo: create a personal skill (optional to follow)
 
-## 3. Use a skill: apply the company playbook
-
-The repo includes a real project skill at
-`.github/skills/northstar-pipeline-review/SKILL.md`. It packages the team's
-rules so you don't have to repeat them in each request.
-
-Check that **northstar-pipeline-review** is available in your session's skills.
-If you opened the workspace before the skill was added, start a new session
-in this same folder. Then paste:
+A skill is a reusable playbook, separate from the app and workbook.
+This prompt creates it **locally on the laptop where you run it**, not on
+everyone else's laptop. No project or repository is needed.
 
 ```text
-Use the northstar-pipeline-review skill to improve index.html with our brand,
-Open pipeline, Weighted open forecast, and a Needs attention view.
-Refresh pipeline-brief.md using the same skill and show it in the editor canvas
-if available. Keep the existing stage filter and add-deal form working.
+Create a personal skill named northstar-sales-review in my personal
+Copilot skills folder: ~/.copilot/skills/northstar-sales-review/SKILL.md
+(resolve ~ to my user home on this operating system).
+Use valid skill metadata with name and description. If the skill already
+exists, show me the differences and ask before overwriting it.
+
+Use it when I ask for a Northstar sales review. The playbook:
+- Use only the opportunity data I supply; never invent missing information.
+- Open pipeline excludes Closed Won.
+- Flag open opportunities with an overdue close date or a blank next action.
+- For this workshop, use 1 December 2026 as the review date.
+- Recommend three actions, citing opportunity IDs and explaining why.
+- Clearly distinguish facts from recommendations.
+- Do not change the app or Excel workbook unless I explicitly ask.
+
+Create only the skill file, not changes to my app or workbook.
+Show me the skill file in the editor canvas if available.
 ```
 
-Look for the skill's invocation in the app rather than assuming it ran.
-If it isn't discovered, the presenter can demonstrate it. Reading the
-`SKILL.md` file manually is a fallback, not proof of skill invocation.
+Review the file-write permission request. Start a **fresh chat on the same
+laptop**, attach the original workbook and send:
 
-Refresh `index.html`. With all stages selected, the original records should
-show **$485,000 Open pipeline**, **$248,550 Weighted open forecast**, and
-**2 deals needing attention**: NS-006 and NS-007.
+```text
+Use the northstar-sales-review skill to review this workbook.
+Give me a short sales meeting brief. Don't change the workbook.
+```
 
-## Try it, don't just watch it
+Look for actual skill invocation in the app, not merely a claim. With the
+original workbook, check **$485,000** open pipeline and attention flags for
+**NS-006** (overdue) and **NS-007** (blank next action).
 
-After checking the original totals, add a fictional **$50,000 Proposal** deal.
-Use a future close date and a non-empty next action. The Proposal total should
-rise to **$190,000**; across all stages, Open pipeline should rise to
-**$535,000** and Weighted open forecast to **$273,550**.
+## MCP and close
 
-Compare with a neighbor: did the skill make the app more useful for a pipeline
-meeting? Everything here is fictional. Refreshing may reset added deals;
-persistence is not part of this exercise.
+MCP is a standard way for Copilot to access tools and data from connected
+systems, subject to authentication, permissions and approvals. A skill supplies
+the playbook; MCP provides access to tools and data. We do not connect to a real
+CRM today, and an MCP connection in Copilot does not automatically connect the
+generated app.
+
+Use only fictional data. If blocked, pair with a neighbour or use the
+[backup practice dashboard](https://ekyritsi.github.io/vibathon-sales-demo/fallback/).
+The backup does **not** save to Excel.
