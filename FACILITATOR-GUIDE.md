@@ -7,7 +7,8 @@ The Fusion comparison is prepared in advance and shown at the end.
 ## Preparation
 
 - Confirm Copilot app installation, account access, and sign-in before the day.
-- Grant access to this private repo or share an approved ZIP. No Git installed?
+- Share the attendee page https://ekyritsi.github.io/vibathon-sales-demo/ ahead
+  of time (event account, Git, app, ZIP). No Git installed?
   Download ZIP, extract, and open the extracted folder as a local workspace.
   Rehearse this exact path on an attendee-style machine without Git.
 - Rehearse all three [handout](ATTENDEE-HANDOUT.md) steps in your actual app
@@ -135,7 +136,7 @@ Model choice is a cost-quality decision we measure, not guess."
 
 | Problem | Response |
 |---|---|
-| Repo is private / download unavailable | Use the approved ZIP shared before the session or pair up |
+| Download unavailable | Use the approved ZIP shared before the session or pair up |
 | No Git | Extract the ZIP and open that local folder; don't install Git live |
 | Plain local folder is unsupported in attendee's build | Pair with a working setup; don't promise unavailable support |
 | Skill isn't discovered | Start a new session in that repo; if still absent, presenter demo. Don't call manual file reading skill invocation |

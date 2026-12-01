@@ -9,9 +9,9 @@ you already have Git. **No Git installed? Use Code > Download ZIP**, extract
 the ZIP, and open the extracted folder in the Copilot app as a local workspace.
 Review any repository trust request before proceeding. Don't work inside the ZIP.
 
-The repo is private: the organizer must give you access, or distribute a ZIP
-and this handout through an approved channel beforehand. If setup is blocked,
-pair with a neighbor.
+Full setup (event GitHub account, Git, Copilot app download, sign-in) is on the
+attendee page: https://ekyritsi.github.io/vibathon-sales-demo/. If setup is
+blocked, pair with a neighbor.
 
 You are the sales leadership team at **Northstar Revenue Systems**, a fictional
 software company. Everyone has the same eight opportunities in

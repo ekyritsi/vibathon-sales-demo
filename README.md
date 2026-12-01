@@ -8,13 +8,16 @@ meeting brief in a canvas, then apply a skill with the company's sales rules.
 
 ## Start here
 
+**Attendee page (setup A–Z, account link, app download):**
+https://ekyritsi.github.io/vibathon-sales-demo/
+
 Open [ATTENDEE-HANDOUT.md](ATTENDEE-HANDOUT.md). Clone the repo if you already
 have Git, or use **Code > Download ZIP**, extract, and open that folder in the
 Copilot app. No Git installation or terminal commands are required for attendees.
-The organizer must grant access to this private repo or share an approved ZIP.
 
 | Resource | Purpose |
 |---|---|
+| [Attendee page](https://ekyritsi.github.io/vibathon-sales-demo/) | Event account, Git, app download, workshop steps (source: `docs/index.html`) |
 | [Attendee handout](ATTENDEE-HANDOUT.md) | Three-step build, canvas, and skill exercise |
 | [Company brief](data/company.md) | Fictional business context, brand, and metric definitions |
 | [Shared opportunities](data/opportunities.json) | Eight reusable fictional deals |

@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibathon · See AI build software · Northstar</title>
+<meta name="description" content="Live hands-on demo: watch an idea become a working app with the GitHub Copilot app, then try it yourself. No coding needed.">
+<style>
+  :root{
+    --navy:#14213D; --navy-2:#1d2d52; --teal:#087F8C; --teal-soft:#e3f3f4;
+    --bg:#F5F7FA; --card:#fff; --ink:#1b2333; --muted:#5a6478; --line:#dde3ec;
+    --warn:#8a5a00; --warn-bg:#fff5e0;
+    --radius:14px;
+    --sans: "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --display: "Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --mono: ui-monospace,"Cascadia Code",SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font:16px/1.6 var(--sans);color:var(--ink);background:var(--bg)}
+  a{color:var(--teal)}
+  a:focus-visible,button:focus-visible{outline:3px solid #f2b705;outline-offset:2px}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+  /* nav */
+  nav.top{position:sticky;top:0;z-index:10;background:rgba(20,33,61,.96);backdrop-filter:blur(6px)}
+  nav.top .wrap{display:flex;gap:18px;align-items:center;height:52px;overflow-x:auto;white-space:nowrap}
+  nav.top a{color:#cfd8ea;text-decoration:none;font-size:14px}
+  nav.top a:hover{color:#fff}
+  nav.top .brand{color:#fff;font-weight:700;margin-right:auto}
+  /* hero */
+  header.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 60%,#0b4f5a 100%);color:#fff;padding:64px 0 56px}
+  .eyebrow{display:inline-block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#9fe3ea;font-weight:600}
+  .hero h1{font-family:var(--display);font-size:clamp(32px,5vw,52px);line-height:1.1;margin:10px 0 14px;max-width:16ch}
+  .hero p.lead{font-size:19px;color:#dbe4f3;max-width:60ch;margin:0 0 26px}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+  .chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 14px;font-size:14px}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:#fff;text-decoration:none;font-weight:600;padding:12px 20px;border-radius:10px;border:0;cursor:pointer;font-size:15px}
+  .btn:hover{background:#066a75}
+  .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.45)}
+  .btn.ghost:hover{background:rgba(255,255,255,.1)}
+  .btn.light{background:#fff;color:var(--navy);border:1px solid var(--line)}
+  .btn.light:hover{background:var(--teal-soft)}
+  .row{display:flex;flex-wrap:wrap;gap:12px}
+  /* sections */
+  section{padding:56px 0;border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:0}
+  h2{font-family:var(--display);font-size:30px;line-height:1.2;margin:0 0 8px;color:var(--navy)}
+  h3{font-size:19px;margin:0 0 6px;color:var(--navy)}
+  .sub{color:var(--muted);margin:0 0 28px;max-width:70ch}
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+  .card p{margin:0 0 8px}
+  .card p:last-child{margin-bottom:0}
+  .stat{font-family:var(--display);font-size:30px;font-weight:700;color:var(--navy);line-height:1.1}
+  .stat-label{color:var(--muted);font-size:14px}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;font-size:15px}
+  th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:#eef2f7;color:var(--navy);font-weight:600}
+  tr:last-child td{border-bottom:0}
+  td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--teal-soft);color:#05606a}
+  .tag.won{background:#e6f4ea;color:#1e6b34}
+  .tag.flag{background:var(--warn-bg);color:var(--warn)}
+  /* agenda */
+  .agenda{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .agenda li{display:grid;grid-template-columns:120px 1fr;gap:16px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+  .agenda time{font-weight:700;color:var(--teal);font-variant-numeric:tabular-nums}
+  .agenda .you{font-size:12px;font-weight:700;color:#fff;background:var(--teal);border-radius:999px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+  /* steps */
+  .phase{margin:36px 0 14px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .step{display:grid;grid-template-columns:56px 1fr;gap:18px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;margin-bottom:14px}
+  .letter{width:48px;height:48px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center;font-family:var(--display);font-size:22px;font-weight:700}
+  .step.build .letter{background:var(--teal)}
+  .step ol,.step ul{margin:6px 0 0;padding-left:20px}
+  .step li{margin:4px 0}
+  .done{margin-top:12px;font-size:14px;color:#1e6b34;background:#e6f4ea;border-radius:8px;padding:8px 12px}
+  .note{margin-top:12px;font-size:14px;color:var(--warn);background:var(--warn-bg);border-radius:8px;padding:8px 12px}
+  .account{display:grid;grid-template-columns:1fr auto;gap:22px;align-items:center}
+  .qr{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+  .qr img{width:180px;height:180px;display:block}
+  .qr small{color:var(--muted)}
+  .dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+  .dl a{font-size:14px;padding:9px 14px}
+  .prompt{position:relative;margin-top:12px}
+  .prompt pre{margin:0;background:#0f1a30;color:#e6edf7;border-radius:10px;padding:16px 16px 16px;font:14px/1.55 var(--mono);white-space:pre-wrap;word-break:break-word}
+  .copy{position:absolute;top:8px;right:8px;background:#fff;color:var(--navy);border:0;border-radius:8px;padding:6px 12px;font-weight:600;font-size:13px;cursor:pointer}
+  .copy.ok{background:#bdf0c9}
+  code{font-family:var(--mono);font-size:.92em;background:#eef2f7;border-radius:5px;padding:1px 5px}
+  .glossary .card h3{display:flex;align-items:center;gap:10px}
+  .icon{width:34px;height:34px;border-radius:9px;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;font-weight:800}
+  .analogy{color:var(--teal);font-weight:600;font-size:14px}
+  details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:600;color:var(--navy)}
+  details p{margin:8px 0 2px;color:var(--ink)}
+  footer{background:var(--navy);color:#b9c4da;padding:28px 0;font-size:14px}
+  footer a{color:#9fe3ea}
+  @media (max-width:640px){
+    .step{grid-template-columns:1fr}
+    .account{grid-template-columns:1fr}
+    .agenda li{grid-template-columns:1fr;gap:2px}
+    .qr img{margin:0 auto}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Page sections">
+  <div class="wrap">
+    <span class="brand">Northstar Vibathon</span>
+    <a href="#company">The company</a>
+    <a href="#agenda">Agenda</a>
+    <a href="#steps">Steps A–Z</a>
+    <a href="#concepts">Skills · Agents · MCP</a>
+    <a href="#models">Model cost</a>
+    <a href="#help">Help</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">TD SYNNEX Bangalore · Live hands-on demo</span>
+    <h1>See AI build software</h1>
+    <p class="lead">Watch an idea become a working sales app with the GitHub Copilot app in minutes, then build it yourself. No coding needed, and no terminal.</p>
+    <div class="meta">
+      <span class="chip">📅 Wednesday, 2 December 2026</span>
+      <span class="chip">🕚 11:00 – 11:40</span>
+      <span class="chip">💻 Bring a laptop</span>
+      <span class="chip">🧪 Fictional data only</span>
+    </div>
+    <div class="row">
+      <a class="btn" href="#steps">Start at step A →</a>
+      <a class="btn ghost" href="#company">Meet Northstar</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- COMPANY -->
+<section id="company">
+  <div class="wrap">
+    <h2>Meet Northstar Revenue Systems</h2>
+    <p class="sub">An entirely fictional software company. Today, you are its <strong>sales leadership team</strong> preparing a pipeline review. Everyone works with the same company brief and the same eight opportunities, so we can compare results across the room.</p>
+
+    <div class="grid g4" style="margin-bottom:20px">
+      <div class="card"><div class="stat">8</div><div class="stat-label">opportunities in the pipeline</div></div>
+      <div class="card"><div class="stat">$695,000</div><div class="stat-label">all deal value (incl. Closed Won)</div></div>
+      <div class="card"><div class="stat">$485,000</div><div class="stat-label">open pipeline</div></div>
+      <div class="card"><div class="stat">1 Dec 2026</div><div class="stat-label">snapshot date for all analysis</div></div>
+    </div>
+
+    <div class="grid g2">
+      <div class="card">
+        <h3>What Northstar sells</h3>
+        <p>Workflow software to mid-sized businesses. Values are annual contract values in USD.</p>
+        <p>Brand: navy <code>#14213D</code>, teal <code>#087F8C</code>. Tone: clear, calm, practical.</p>
+      </div>
+      <div class="card">
+        <h3>The team playbook</h3>
+        <ul style="margin:0;padding-left:18px">
+          <li><strong>Open pipeline</strong> excludes Closed Won.</li>
+          <li><strong>Weighted forecast</strong>: Prospecting 10%, Qualified 30%, Proposal 50%, Negotiation 75%.</li>
+          <li><strong>Needs attention</strong>: blank next action or close date before the snapshot.</li>
+          <li>The biggest deal is not automatically the best deal.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 style="margin:28px 0 10px">The shared pipeline</h3>
+    <div style="overflow-x:auto">
+      <table id="deals" aria-label="Northstar opportunities">
+        <thead><tr><th>ID</th><th>Company</th><th>Stage</th><th class="num">Value</th><th>Close date</th><th>Next action</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="sub" style="margin-top:10px;font-size:14px">Source: <code>data/opportunities.json</code> in the workshop files. All accounts are invented, not customer records.</p>
+  </div>
+</section>
+
+<!-- AGENDA -->
+<section id="agenda">
+  <div class="wrap">
+    <h2>What we'll run in 40 minutes</h2>
+    <p class="sub">One story: <strong>shared context → working app → canvas → reusable skill</strong>. You make business decisions; Copilot does the building.</p>
+    <ol class="agenda">
+      <li><time>11:00</time><div><strong>Meet Northstar.</strong> Your role, the data, and the question: where should we focus?</div></li>
+      <li><time>11:03</time><div><strong>Build together</strong> <span class="you">You</span> One request turns the data into a working dashboard (step G).</div></li>
+      <li><time>11:09</time><div><strong>Use and challenge the app</strong> <span class="you">You</span> Filter to Proposal. Which deal would you discuss first, and why?</div></li>
+      <li><time>11:14</time><div><strong>Canvas</strong> <span class="you">You</span> A meeting brief opens beside the conversation (step H).</div></li>
+      <li><time>11:19</time><div><strong>Skill</strong> <span class="you">You</span> Apply the company playbook: brand, forecast, needs attention (step I).</div></li>
+      <li><time>11:27</time><div><strong>Test a decision &amp; tour the app.</strong> Add a $50k deal; the presenter shows agents and MCP.</div></li>
+      <li><time>11:32</time><div><strong>Two quick shares</strong> from the room.</div></li>
+      <li><time>11:35</time><div><strong>Fusion vs single model:</strong> same result, what did it cost?</div></li>
+      <li><time>11:38</time><div><strong>Close</strong>: what would you build for your own team?</div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section id="steps">
+  <div class="wrap">
+    <h2>Everything you need, step A to Z</h2>
+    <p class="sub">Do steps A–F <strong>before 11:00</strong> if you can (about 10 minutes). Steps G–I happen together in the room. Stuck? Pair with a neighbour; nobody gets left behind.</p>
+
+    <div class="phase">Before the session · set up</div>
+
+    <div class="step" id="step-a">
+      <div class="letter">A</div>
+      <div>
+        <h3>Get your GitHub account for the session</h3>
+        <div class="account">
+          <div>
+            <p>Open the event link (or scan the QR code with your phone) and follow the instructions. It gives you a GitHub account with Copilot access for today's session.</p>
+            <p><a class="btn" id="account-link" href="https://polite-glacier-0ea2cfe0f.7.azurestaticapps.net/#token=eyJ2IjozLCJpc3N1ZSI6NzUxLCJvcmciOiJoYWNrYXRob24tZ3JlZW4tZmlzaC0zMCIsImV2ZW50IjoiVERTWU5ORVggQkFOR0FMT1JFIiwiZGF0ZSI6IjIwMjYtMTItMDIiLCJvcmdhbml6ZXJzIjpbImVreXJpdHNpIl0sIm5iZiI6MTc5NTc4MTEzOCwiZXhwIjoxNzk2NDI4ODAwLCJkZWxldGlvbiI6MTc5NjQyODgwMH0.YO5xCiIv4DwbxveKVU3kX6VtKZBsx2bwIQQ5huU2OM0" target="_blank" rel="noopener">Get your GitHub account for the session ↗</a></p>
+            <p style="font-size:14px;color:var(--muted)">Write down the username and password you receive. You'll need them in step D. Event accounts are temporary and are removed after the event.</p>
+          </div>
+          <div class="qr">
+            <img src="qr-account.png" alt="QR code linking to the event GitHub account page" width="180" height="180">
+            <small>Scan with your phone</small>
+          </div>
+        </div>
+        <div class="done">✓ Done when you have a GitHub username and can sign in at github.com.</div>
+      </div>
+    </div>
+
+    <div class="step" id="step-b">
+      <div class="letter">B</div>
+      <div>
+        <h3>Install Git (one-time, no commands needed)</h3>
+        <p>The Copilot app uses Git behind the scenes to track changes. You install it once and never need to type a Git command.</p>
+        <ul>
+          <li><strong>Windows:</strong> download from <a href="https://git-scm.com/download/win" target="_blank" rel="noopener">git-scm.com/download/win</a>, run the installer, and click <em>Next</em> through the defaults.</li>
+          <li><strong>Mac:</strong> often already installed. If not, use <a href="https://git-scm.com/download/mac" target="_blank" rel="noopener">git-scm.com/download/mac</a>, or accept the “install command line developer tools” prompt if your Mac shows one.</li>
+        </ul>
+        <div class="note">Company laptop that blocks installs? Skip ahead and pair with a neighbour for the hands-on part. You'll still see everything.</div>
+      </div>
+    </div>
+
+    <div class="step" id="step-c">
+      <div class="letter">C</div>
+      <div>
+        <h3>Download and install the GitHub Copilot app</h3>
+        <p>Pick your computer. Not sure which Mac you have? Apple menu → <em>About This Mac</em>: “Apple M…” means Apple Silicon.</p>
+        <div class="dl">
+          <a class="btn light" href="https://github.com/github/app/releases/latest/download/GitHub-Copilot-windows-x64-setup.exe">Windows (most PCs)</a>
+          <a class="btn light" href="https://github.com/github/app/releases/latest/download/GitHub-Copilot-darwin-arm64.dmg"> Mac · Apple Silicon (M1–M4)</a>
+          <a class="btn light" href="https://github.com/github/app/releases/latest/download/GitHub-Copilot-darwin-x64.dmg"> Mac · Intel</a>
+        </div>
+        <p style="font-size:14px;margin-top:12px;color:var(--muted)">Other options: <a href="https://github.com/github/app/releases/latest/download/GitHub-Copilot-windows-arm64-setup.exe">Windows ARM</a> · <a href="https://github.com/github/app/releases/latest/download/GitHub-Copilot-linux-x64.AppImage">Linux x64</a> · <a href="https://github.com/github/app/releases/latest/download/GitHub-Copilot-linux-arm64.AppImage">Linux ARM</a> · <a href="https://github.com/copilot/download/" target="_blank" rel="noopener">all downloads</a></p>
+        <ul>
+          <li><strong>Windows:</strong> run the <code>.exe</code> and follow the prompts.</li>
+          <li><strong>Mac:</strong> open the <code>.dmg</code> and drag <em>GitHub Copilot</em> into Applications, then open it from Applications.</li>
+        </ul>
+        <div class="done">✓ Done when the GitHub Copilot app opens.</div>
+      </div>
+    </div>
+
+    <div class="step" id="step-d">
+      <div class="letter">D</div>
+      <div>
+        <h3>Sign in with your event account</h3>
+        <ol>
+          <li>In the app, choose <strong>Sign in with GitHub</strong>. Your browser opens.</li>
+          <li>If the browser is already signed in to a different GitHub account, sign out first (or use a private window), then sign in with the <strong>event account from step A</strong>.</li>
+          <li>Approve the request and return to the app.</li>
+        </ol>
+        <div class="done">✓ Done when the app shows you signed in and you can start a new session.</div>
+      </div>
+    </div>
+
+    <div class="step" id="step-e">
+      <div class="letter">E</div>
+      <div>
+        <h3>Download the workshop files</h3>
+        <p>Everything is in one ZIP: the Northstar brief, the eight deals, and the team playbook skill.</p>
+        <p><a class="btn" href="https://github.com/ekyritsi/vibathon-sales-demo/archive/refs/heads/main.zip">⬇ Download workshop ZIP</a></p>
+        <ol>
+          <li>Find <code>vibathon-sales-demo-main.zip</code> in your Downloads.</li>
+          <li><strong>Extract it</strong> (Windows: right-click → <em>Extract All</em>. Mac: double-click). Don't work inside the ZIP.</li>
+          <li>Optionally move the extracted <code>vibathon-sales-demo-main</code> folder to Documents.</li>
+        </ol>
+        <p style="font-size:14px;color:var(--muted)">Already use Git? You can clone <a href="https://github.com/ekyritsi/vibathon-sales-demo">github.com/ekyritsi/vibathon-sales-demo</a> instead.</p>
+      </div>
+    </div>
+
+    <div class="step" id="step-f">
+      <div class="letter">F</div>
+      <div>
+        <h3>Open the folder in the Copilot app</h3>
+        <ol>
+          <li>In the app, add a project and choose your <strong>local folder</strong>: the extracted <code>vibathon-sales-demo-main</code>.</li>
+          <li>If the app asks whether you trust the folder, read the prompt and confirm. These are workshop files with fictional data.</li>
+          <li>Start a <strong>new session</strong> in that folder.</li>
+        </ol>
+        <div class="done">✓ Done when you see a chat box in a session for the workshop folder. You're ready. See you at 11:00!</div>
+      </div>
+    </div>
+
+    <div class="phase">In the room · build it together</div>
+
+    <div class="step build" id="step-g">
+      <div class="letter">G</div>
+      <div>
+        <h3>Build: turn the data into a working app</h3>
+        <p>Paste this into your session and send it. Approve any file permissions it asks for.</p>
+        <div class="prompt"><button class="copy" type="button">Copy</button><pre>Read data/company.md and data/opportunities.json. Build a simple Northstar
+Sales Deal Dashboard from those exact eight records, not invented replacements.
+Show company, value in USD, stage, close date, and next action. Let me filter
+by stage or see all stages, and add a fictional deal using a form.
+Show total value, count, and average for the deals currently on screen.
+Label the total "All deal value" when all stages are selected.
+Embed the data in a single self-contained index.html in this folder so I can
+double-click it to open it. No external services, dependencies, server, Git
+commands, or runtime fetch of local JSON files. Don't use
+fallback/index.html as a starting point. Leave the source data unchanged.</pre></div>
+        <p style="margin-top:12px">When it finishes, open the new <code>index.html</code> in the workshop folder by double-clicking it. Filter to <strong>Proposal</strong>.</p>
+        <div class="done">✓ Check: <strong>2 deals · $140,000 total · $70,000 average</strong>. Which one would you prioritise, and why?</div>
+      </div>
+    </div>
+
+    <div class="step build" id="step-h">
+      <div class="letter">H</div>
+      <div>
+        <h3>Canvas: put a meeting brief beside the conversation</h3>
+        <p>A <strong>canvas</strong> is a work surface that opens next to the chat, so you can read and edit the result while you talk to Copilot.</p>
+        <div class="prompt"><button class="copy" type="button">Copy</button><pre>Using the original data/opportunities.json and data/company.md, write a
+short pipeline-brief.md for our sales meeting: summarize the pipeline and
+recommend one deal to discuss, citing its ID. Open that file in the editor
+canvas beside this conversation if available. Don't change the dashboard.</pre></div>
+        <div class="done">✓ Check: is the recommendation backed by the data, or just the biggest number?</div>
+      </div>
+    </div>
+
+    <div class="step build" id="step-i">
+      <div class="letter">I</div>
+      <div>
+        <h3>Skill: apply the company playbook</h3>
+        <p>The workshop files include a <strong>skill</strong>, <code>northstar-pipeline-review</code>: the team's rules, written once and reused by everyone. Check it appears in your session's skills list. If not, start a new session in the same folder.</p>
+        <div class="prompt"><button class="copy" type="button">Copy</button><pre>Use the northstar-pipeline-review skill to improve index.html with our brand,
+Open pipeline, Weighted open forecast, and a Needs attention view.
+Refresh pipeline-brief.md using the same skill and show it in the editor canvas
+if available. Keep the existing stage filter and add-deal form working.</pre></div>
+        <p style="margin-top:12px">Refresh <code>index.html</code> with all stages selected.</p>
+        <div class="done">✓ Check: <strong>$485,000</strong> Open pipeline · <strong>$248,550</strong> Weighted open forecast · <strong>2</strong> deals need attention (NS-006, NS-007).</div>
+      </div>
+    </div>
+
+    <div class="step build" id="step-z">
+      <div class="letter">Z</div>
+      <div>
+        <h3>Try it, don't just watch it</h3>
+        <p>In your dashboard's form, add a fictional <strong>$50,000 Proposal</strong> deal with a future close date and a next action.</p>
+        <div class="done">✓ Check: Proposal total rises to <strong>$190,000</strong>; Open pipeline to <strong>$535,000</strong>; Weighted forecast to <strong>$273,550</strong>.</div>
+        <p style="margin-top:12px">Then compare with a neighbour: did the skill make the app more useful for a real pipeline meeting? What would you build for your own team on Monday?</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCEPTS -->
+<section id="concepts" class="glossary">
+  <div class="wrap">
+    <h2>What you'll see on the tour</h2>
+    <p class="sub">You don't need to use all of these today. The presenter will point them out as you build, so you recognise them later.</p>
+    <div class="grid g2">
+      <div class="card"><h3><span class="icon">⌘</span>Session</h3><p class="analogy">Your conversation with a teammate</p><p>Where you describe what you want in plain language and Copilot does the work in your folder.</p></div>
+      <div class="card"><h3><span class="icon">▣</span>Canvas</h3><p class="analogy">The shared whiteboard</p><p>A panel beside the chat (an editor, a browser preview, a document) where the result lives while you keep talking.</p></div>
+      <div class="card"><h3><span class="icon">✦</span>Skill</h3><p class="analogy">The team playbook</p><p>Reusable instructions saved in the project, so everyone gets the same rules without retyping them. Today: <code>northstar-pipeline-review</code>.</p></div>
+      <div class="card"><h3><span class="icon">◎</span>Agent</h3><p class="analogy">The specialist you bring in</p><p>A focused helper, such as a reviewer or researcher, that takes on one part of the job and reports back.</p></div>
+      <div class="card"><h3><span class="icon">⇄</span>MCP</h3><p class="analogy">The secure connector</p><p>Model Context Protocol: a standard way to connect Copilot to other tools and data, such as a CRM or ticketing system, with permissions. We don't connect anything real today.</p></div>
+      <div class="card"><h3><span class="icon">⚖</span>Model choice</h3><p class="analogy">Pick the right tool for the job</p><p>Bigger, multi-model modes like Fusion can do more reasoning but use more. Simple tasks often don't need them. See below.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MODELS -->
+<section id="models">
+  <div class="wrap">
+    <h2>Same app, different cost: Fusion vs a simple model</h2>
+    <p class="sub">We ran the exact step G prompt twice on identical copies of the workshop files, once with Fusion and once with a single smaller model. Both dashboards passed the same checks.</p>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Measured on 1 Dec 2026</th><th>Fusion (High)</th><th>Claude Haiku 4.5</th></tr></thead>
+        <tbody>
+          <tr><td>Model calls</td><td>9</td><td>5</td></tr>
+          <tr><td>Time to build</td><td>~84 s</td><td>~61 s</td></tr>
+          <tr><td>Recorded usage (AI units)</td><td><strong>54.29</strong></td><td><strong>15.09</strong></td></tr>
+          <tr><td>Passed the same checks?</td><td>Yes</td><td>Yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g2" style="margin-top:16px">
+      <div class="card"><h3>Takeaway</h3><p>On this simple, well-specified task, Fusion used about <strong>3.6×</strong> the AI units for an equivalent result. Match the model to the job: save the heavy reasoning for genuinely hard problems.</p></div>
+      <div class="card"><h3>Fine print</h3><p>One pair of runs is a demo observation, not a benchmark. AI units are the app's recorded usage measure, not dollars or billed credits.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HELP -->
+<section id="help">
+  <div class="wrap">
+    <h2>If something gets in the way</h2>
+    <p class="sub">Don't spend the session fixing a laptop. Pair up and keep going.</p>
+    <details><summary>I can't install Git or the app (managed laptop)</summary><p>Pair with a neighbour and drive their session: you choose what to ask for and decide which deal to prioritise.</p></details>
+    <details><summary>The account link says it's expired or doesn't work</summary><p>The link is active from 27 November to 4 December 2026. Ask the presenter for help, or pair with a neighbour.</p></details>
+    <details><summary>The app signed me in with my work or personal account</summary><p>Sign out in the app, sign out of github.com in your browser (or use a private window), then sign in again with the event account from step A.</p></details>
+    <details><summary>The build is taking a long time</summary><p>Wait up to four minutes and watch the presenter's screen meanwhile. There's also a ready-made version at <code>fallback/index.html</code> in the workshop files that you can open to keep going.</p></details>
+    <details><summary>My numbers don't match the checks</summary><p>Ask Copilot: “The Proposal total should be $140,000 from the original 8 records. Find and fix the difference.” Checking the numbers is part of the exercise.</p></details>
+    <details><summary>I don't see the skill in my session</summary><p>Start a new session in the same workshop folder. Skills are discovered when a session starts. If it still doesn't appear, watch the presenter's demo.</p></details>
+    <details><summary>I don't see a canvas</summary><p>Open <code>pipeline-brief.md</code> from the workshop folder normally and watch the presenter's canvas demo.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p style="margin:0 0 6px"><strong style="color:#fff">Ground rules:</strong> Northstar and every deal here are fictional. Don't paste real customer, pricing, or personal data into today's session.</p>
+    <p style="margin:0">Workshop files: <a href="https://github.com/ekyritsi/vibathon-sales-demo">github.com/ekyritsi/vibathon-sales-demo</a> · App docs: <a href="https://gh.io/github-app-docs">gh.io/github-app-docs</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var deals=[
+    ["NS-001","Contoso Ltd","Negotiation",120000,"2026-12-15","Final pricing call"],
+    ["NS-002","Fabrikam Inc","Proposal",45000,"2027-01-20","Send revised proposal"],
+    ["NS-003","Northwind Traders","Qualified",78000,"2027-02-10","Discovery workshop"],
+    ["NS-004","Adventure Works","Closed Won",210000,"2026-11-30","Kickoff meeting"],
+    ["NS-005","Tailspin Toys","Prospecting",32000,"2027-03-05","Intro email to the technology team"],
+    ["NS-006","Wide World Importers","Proposal",95000,"2026-11-28","Security review"],
+    ["NS-007","Litware Labs","Negotiation",61000,"2026-12-22",""],
+    ["NS-008","Proseware Group","Qualified",54000,"2027-02-28","Demo for development leads"]
+  ];
+  var tb=document.querySelector('#deals tbody');
+  if(tb){
+    var fmt=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+    var snap='2026-12-01';
+    deals.forEach(function(d){
+      var tr=document.createElement('tr');
+      var open=d[2]!=='Closed Won';
+      var flag=open&&(!d[5]||d[4]<snap);
+      [d[0],d[1],null,null,d[4],null].forEach(function(v,i){
+        var td=document.createElement('td');
+        if(i===2){var s=document.createElement('span');s.className='tag'+(open?'':' won');s.textContent=d[2];td.appendChild(s);}
+        else if(i===3){td.className='num';td.textContent=fmt.format(d[3]);}
+        else if(i===5){td.textContent=d[5]||'—';if(flag){var f=document.createElement('span');f.className='tag flag';f.style.marginLeft='6px';f.textContent='Needs attention';td.appendChild(document.createTextNode(' '));td.appendChild(f);}}
+        else td.textContent=v;
+        tr.appendChild(td);
+      });
+      tb.appendChild(tr);
+    });
+  }
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=b.parentNode.querySelector('pre').textContent;
+      var done=function(){b.textContent='Copied ✓';b.classList.add('ok');setTimeout(function(){b.textContent='Copy';b.classList.remove('ok');},1800);};
+      if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,fallback);}else fallback();
+      function fallback(){var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(ta);}
+    });
+  });
+})();
+</script>
+</body>
+</html>
