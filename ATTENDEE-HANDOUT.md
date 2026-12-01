@@ -1,35 +1,90 @@
-# 🛠️ Your Turn: Build a Sales Dashboard with AI
+# Build with Northstar: brief, canvas, playbook
 
-**One prompt. No coding, Git, or terminal.**
+**No coding or terminal commands. Three short steps, not a prompt-writing lesson.**
 
-## 1. Start in an empty folder
+## Before the session: get your own working folder
 
-Create a folder on your Desktop called `my-dashboard`. Open the GitHub Copilot app, sign in if asked, and start a new session using that folder. If you're blocked, pair with a neighbor.
+Open the shared repository on GitHub. Clone it using your normal workflow if
+you already have Git. **No Git installed? Use Code > Download ZIP**, extract
+the ZIP, and open the extracted folder in the Copilot app as a local workspace.
+Review any repository trust request before proceeding. Don't work inside the ZIP.
 
-## 2. Paste this one prompt
+The repo is private: the organizer must give you access, or distribute a ZIP
+and this handout through an approved channel beforehand. If setup is blocked,
+pair with a neighbor.
+
+You are the sales leadership team at **Northstar Revenue Systems**, a fictional
+software company. Everyone has the same eight opportunities in
+`data/opportunities.json` and the same company brief in `data/company.md`.
+
+## 1. Build from the shared data
+
+Paste this into your session:
 
 ```text
-Build a simple Sales Deal Dashboard for a pipeline meeting. Start with eight
-fictional deals, including at least two in the Proposal stage. For each deal,
-show the company, value in USD, stage, close date, and next action.
-
-Let me filter by stage or see all stages, and add a fictional deal with a
-simple form. Show the total value, deal count, and average value for the deals
-on screen. Update those numbers when I filter or add a deal.
-
-Save it as a single self-contained index.html in this folder that I can open
-by double-clicking. Use no real customer data, external services, package
-installs, Git repository, or server. Tell me where you saved it.
+Read data/company.md and data/opportunities.json. Build a simple Northstar
+Sales Deal Dashboard from those exact eight records, not invented replacements.
+Show company, value in USD, stage, close date, and next action. Let me filter
+by stage or see all stages, and add a fictional deal using a form.
+Show total value, count, and average for the deals currently on screen.
+Label the total "All deal value" when all stages are selected.
+Embed the data in a single self-contained index.html in this folder so I can
+double-click it to open it. No external services, dependencies, server, Git
+commands, or runtime fetch of local JSON files. Don't use
+fallback/index.html as a starting point. Leave the source data unchanged.
 ```
 
-If Copilot asks to create the dashboard file, review the request before allowing it. While it builds, watch the presenter show **skills** (playbooks), **agents** (specialists), **MCP** (connections to tools and data), and **canvases** (work surfaces beside Chat). You don't need to set up any of them.
+Review any requested file permissions. Open the new root-level `index.html`
+by double-clicking it. Filter to **Proposal**: you should see **2 deals,
+$140,000 total, and $70,000 average**. Which would you prioritize?
 
-## 3. Run a pipeline meeting
+## 2. See a canvas: a brief beside the conversation
 
-Double-click `index.html` in `my-dashboard` to open it in your browser. From here on, work in the dashboard, not in Chat.
+Paste:
 
-1. Filter to **Proposal**. Which deal would you prioritize, and why? Use its value, close date, or next action to make your case.
-2. Add a fictional **$50,000 Proposal** deal with a next action of your choice. With **Proposal** still selected (or selected again), check that the total went up by $50,000 and the count by one.
-3. Tell a neighbor which deal you'd prioritize and whether the numbers moved as expected.
+```text
+Using the original data/opportunities.json and data/company.md, write a
+short pipeline-brief.md for our sales meeting: summarize the pipeline and
+recommend one deal to discuss, citing its ID. Open that file in the editor
+canvas beside this conversation if available. Don't change the dashboard.
+```
 
-If the file isn't ready or something doesn't work, pair up or use the presenter's finished example. Use fictional data only, including in the dashboard form.
+Look at the brief beside Chat. Is the recommendation supported by the data?
+This editor canvas does not require a web server. If canvas is unavailable
+in your build, open `pipeline-brief.md` normally and watch the presenter demo.
+
+## 3. Use a skill: apply the company playbook
+
+The repo includes a real project skill at
+`.github/skills/northstar-pipeline-review/SKILL.md`. It packages the team's
+rules so you don't have to repeat them in each request.
+
+Check that **northstar-pipeline-review** is available in your session's skills.
+If you opened the workspace before the skill was added, start a new session
+in this same folder. Then paste:
+
+```text
+Use the northstar-pipeline-review skill to improve index.html with our brand,
+Open pipeline, Weighted open forecast, and a Needs attention view.
+Refresh pipeline-brief.md using the same skill and show it in the editor canvas
+if available. Keep the existing stage filter and add-deal form working.
+```
+
+Look for the skill's invocation in the app rather than assuming it ran.
+If it isn't discovered, the presenter can demonstrate it. Reading the
+`SKILL.md` file manually is a fallback, not proof of skill invocation.
+
+Refresh `index.html`. With all stages selected, the original records should
+show **$485,000 Open pipeline**, **$248,550 Weighted open forecast**, and
+**2 deals needing attention**: NS-006 and NS-007.
+
+## Try it, don't just watch it
+
+After checking the original totals, add a fictional **$50,000 Proposal** deal.
+Use a future close date and a non-empty next action. The Proposal total should
+rise to **$190,000**; across all stages, Open pipeline should rise to
+**$535,000** and Weighted open forecast to **$273,550**.
+
+Compare with a neighbor: did the skill make the app more useful for a pipeline
+meeting? Everything here is fictional. Refreshing may reset added deals;
+persistence is not part of this exercise.

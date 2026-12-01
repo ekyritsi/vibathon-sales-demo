@@ -1,28 +1,40 @@
-# 🚀 Vibathon: See AI Build Software
+# Vibathon: build a sales tool with GitHub Copilot
 
-**11:00 – 11:40 | Live hands-on demo with the GitHub Copilot app**
-Watch an idea become a working app in minutes — then try it yourself. No coding needed.
+**11:00-11:40 | No coding required.**
 
-## What's in this kit
+You are the sales leadership team at **Northstar Revenue Systems**, an entirely
+fictional software company. Start with the same data, build a dashboard, see a
+meeting brief in a canvas, then apply a skill with the company's sales rules.
 
-| File | Who it's for | Purpose |
-|---|---|---|
-| [`FACILITATOR-GUIDE.md`](FACILITATOR-GUIDE.md) | Presenter | Prep checklist, minute-by-minute script, what to say, backup plans |
-| [`PRESENTER-TOUR.md`](PRESENTER-TOUR.md) | Presenter | Four-minute tour of skills, agents, MCP, and canvases while attendees build |
-| [`ATTENDEE-HANDOUT.md`](ATTENDEE-HANDOUT.md) | Everyone in the room | One copy-paste prompt and a sales challenge to try in the app |
-| [`fallback/index.html`](fallback/index.html) | Presenter | A finished example app — use if the live build is slow or Wi-Fi fails |
+## Start here
 
-## The challenge
+Open [ATTENDEE-HANDOUT.md](ATTENDEE-HANDOUT.md). Clone the repo if you already
+have Git, or use **Code > Download ZIP**, extract, and open that folder in the
+Copilot app. No Git installation or terminal commands are required for attendees.
+The organizer must grant access to this private repo or share an approved ZIP.
 
-> *"Can a sales leader turn an idea into a working tool in 15 minutes — without writing a line of code?"*
+| Resource | Purpose |
+|---|---|
+| [Attendee handout](ATTENDEE-HANDOUT.md) | Three-step build, canvas, and skill exercise |
+| [Company brief](data/company.md) | Fictional business context, brand, and metric definitions |
+| [Shared opportunities](data/opportunities.json) | Eight reusable fictional deals |
+| [Project skill](.github/skills/northstar-pipeline-review/SKILL.md) | Reusable Northstar pipeline playbook |
+| [Facilitator guide](FACILITATOR-GUIDE.md) | Forty-minute run of show and preparation |
+| [Presenter tour](PRESENTER-TOUR.md) | Show skills, agents, MCP, and the editor canvas |
+| [Model comparison](MODEL-COMPARISON.md) | Fair Fusion vs single-model rehearsal and usage prompts |
+| [Fallback dashboard](fallback/index.html) | Offline base app, before the skill enhancement |
 
-Everyone gives Copilot the same brief once. Then they use their **Sales Deal Dashboard** to pick a deal to prioritize and see how a new opportunity changes the numbers.
+## Shared checks
 
-While attendees' apps build, the presenter gives a short tour of **skills, custom agents, MCP, and canvases**. These are presenter-only examples, not attendee prerequisites.
+Use the fixed **December 1, 2026** snapshot date for analysis, not today's date.
+The eight deals total **$695,000** (including Closed Won), with **$485,000**
+open. Proposal contains **$140,000** across two deals.
 
-## Ground rules
+The skill adds a weighted open forecast of **$248,550** and flags **NS-006**
+(overdue) and **NS-007** (no next action). These are workshop rules, not a
+production forecast.
 
-- ✅ Fictional data only — **never** paste real customer or deal data
-- ✅ One file (`index.html`), opened by double-clicking — no installs, no Git, no terminal
-- ✅ One prompt, then work in the dashboard
-- ❌ No CRM connections, databases, or deployment
+Use only fictional data. No CRM connections, cloud deployment, extra packages,
+or server are needed for the core exercise. Canvas availability and skill
+discovery depend on the app build; rehearse first. The model comparison is a
+presenter-led, pre-recorded comparison, not another setup task for participants.

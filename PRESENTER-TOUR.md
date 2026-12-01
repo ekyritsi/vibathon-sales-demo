@@ -1,74 +1,64 @@
-# Presenter tour: playbook, specialist, connection, work surface
+# Presenter cues: playbook, specialist, connection, work surface
 
-**When:** 11:18-11:22, after everyone has submitted the handout's single prompt.
-**Goal:** Give sales leaders a memorable explanation, not a configuration tutorial.
+Skills and canvases are now real steps in the
+[attendee exercise](ATTENDEE-HANDOUT.md), not just a feature tour.
+Keep the remaining agent/MCP explanation to two minutes while participants
+try adding a deal at 11:27.
 
-Say: "While your dashboard builds, let me show you four ideas behind the app. You don't need to set up any of them today."
+## Skill: the reusable playbook (during step 3)
 
-## Prepare before the session
+Show `.github/skills/northstar-pipeline-review/SKILL.md`, then its actual use.
 
-On your presenter machine, identify these in the actual app build you will use:
+Say: "We don't want to redefine open pipeline and attention flags every time.
+The skill packages that playbook. It supplies guidance, not new model training."
 
-| Example | What to prepare | If unavailable |
-|---|---|---|
-| A skill | One installed skill with a short, understandable description and a task it supports | A cropped screenshot of a real skill from your prepared environment |
-| A custom agent | One available specialist, such as a reviewer; verify how to select it | A screenshot of its role and instructions |
-| An MCP connection | An already configured connection and its non-sensitive tool descriptions | A screenshot of that connection's capabilities, without credentials or business data |
-| A canvas | A supported preview or editor showing fictional demo content beside Chat | A screenshot of a real canvas with demo content |
+Point to the $248,550 weighted open forecast and explain the probabilities
+are fictional assumptions. The skill is already included when they download
+the repo; no marketplace or package installation is needed. It may also be
+selected automatically if the assistant judges it relevant. Don't claim a
+strict no-skill baseline for step 1 unless you actually checked the invocation.
 
-Feature labels and entry points can vary by build, account, and policy. Rehearse your exact navigation; do not promise that everyone has the same features. If you have neither a safe live example nor a screenshot, explain the concept without implying it is configured.
+## Canvas: the shared work surface (during step 2)
 
-Do not add dependencies to the attendee exercise. No live connector installation, authentication, company-data searches, or cloud resource creation.
+Use the editor canvas to show the repository's generated `pipeline-brief.md`
+beside Chat. Ask whether its recommendation follows from the records.
 
-## 0:00-1:00 | Skills: "A reusable playbook"
+Say: "Chat is where we discuss; the canvas is where we work with the result."
 
-**Show:** Open your prepared skill's description or instructions. Point to what task it covers. Do not spend the minute reading its full contents.
+The prompt asks for a real repository-backed editor canvas. It does not need
+a local server. An external browser displaying `index.html` is not a canvas.
+If the editor is unavailable, state that and use your prepared screenshot.
 
-**Say:**
-> "A prompt is the brief for this particular job. A skill is a reusable playbook: instructions and resources for doing a particular kind of job consistently. Think of a sales playbook that you don't have to explain from scratch every time."
+## Agent: the specialist (one minute at 11:27)
 
-**Tie it to the dashboard:** "A team could create a skill for its demo design conventions and accessibility checklist, so we don't repeat those instructions for every prototype."
+Show one available custom agent's role and instructions in your actual app.
+If none is available, use a real, safely cropped screenshot from rehearsal
+or just explain the concept without implying one is configured.
 
-That dashboard skill is an illustrative use case unless you actually prepared it. Showing a skill is not evidence that it ran; do not claim the dashboard used it.
+Say: "An agent can work toward a goal with tools it is allowed to use. A
+custom agent specializes the assistant's role, instructions, and tool choices.
+Think of a reviewer checking a proposal. A skill is the playbook; the agent
+is the specialist that can use it."
 
-## 1:00-2:00 | Agents: "Bring in a specialist"
+Don't launch a separate agent task or add setup requirements for attendees.
 
-**Show:** Open the prepared custom agent's role and instructions or the app's available-agent selector.
+## MCP: the connection (one minute at 11:28)
 
-**Say:**
-> "An agent can work toward a goal using the tools it's allowed to use. A custom agent specializes that assistant with a role, instructions, and tool choices. Think of bringing a solution engineer or reviewer into a deal. A skill is the playbook; the agent is the specialist who can use it."
+Show a safe, already configured connection's tool descriptions, not its
+credentials or business data. A screenshot is enough.
 
-**Tie it to the dashboard:** "A reviewer could check whether the pipeline totals make sense when you change the stage filter. In a minute, you'll do that check yourselves." Show the specialist's role without submitting another request.
+Say: "Model Context Protocol is a standard way for AI apps to work with tools
+and data offered by connected servers. Think of an approved business-system
+integration. Today's JSON is local sample data, not MCP and not a live CRM."
 
-## 2:00-3:00 | MCP: "Connect approved tools and data"
+MCP is not a permission grant or necessarily read-only. Authentication,
+permissions, policy, and required approvals still apply. A connection available
+to Copilot does not automatically become part of the HTML dashboard. Don't
+connect an account, query real company data, or install anything live.
 
-**Show:** The prepared connection and one or two of its tool descriptions. Viewing these is enough; do not retrieve business data.
+## Model choice: the measured tradeoff (11:35)
 
-**Say:**
-> "MCP stands for Model Context Protocol. It's a standard way for AI applications to work with tools and data offered by connected servers. Think of an integration with an approved business system: instead of copying everything into chat, the assistant can use the tools the connection exposes, within its configured access."
-
-**Tie it to the dashboard:** "With an appropriately approved integration, a future workflow could retrieve permitted CRM information. Today's dashboard does not connect to CRM; it uses fictional data."
-
-**Boundary:** MCP is not a model, not an automatic permission grant, and not a guarantee of read-only access. Some tools can change records. Authentication, permissions, organizational policy, and any required approvals still matter. A connection available to Copilot does not automatically become a connection inside the generated HTML app.
-
-## 3:00-4:00 | Canvases: "Work beside the conversation"
-
-**Show:** A prepared supported canvas beside Chat. Point out the conversation on one side and the content or interactive workflow on the other.
-
-**Say:**
-> "Chat is where I describe the goal and give feedback. A canvas is a work surface beside it, where I can view or interact with supported content. Think of discussing a proposal while looking at the proposal together."
-
-**Tie it to the dashboard:** Use the dashboard in a canvas only if you have already verified a supported preview route. Double-clicking a local HTML file in an external browser is still the attendee path; it is not itself a canvas demonstration. If your canvas needs a running server or another setup step, prepare that on the presenter machine beforehand rather than adding it to the exercise.
-
-Use an ordinary preview or editor for this tour, not a Foundry agent deployment workflow. Capabilities differ by canvas; opening one does not automatically build, deploy, or connect anything.
-
-**Close:**
-> "Playbook, specialist, connection, work surface. Now leave Chat, open your dashboard, and decide which deal you'd bring to a pipeline meeting."
-
-## Keep the demo honest and on time
-
-- Stop at four minutes so everyone has time in the dashboard.
-- Explain what is actually on screen. Distinguish configured features from illustrative possibilities.
-- Use only fictional or approved demo content; hide account information and other sessions.
-- Do not equate a working prototype with a production-ready application.
-- If setup interrupts the flow, show the prepared screenshot and return to hands-on time.
+Use [MODEL-COMPARISON.md](MODEL-COMPARISON.md) to show recorded Fusion and
+single-model runs. The assistant cannot reliably change the model by being
+asked in a prompt; select it in the app first. Do not equate an internal
+weighted cost score with credits or currency.

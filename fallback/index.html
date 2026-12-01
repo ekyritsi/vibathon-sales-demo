@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sales Deal Dashboard</title>
+<title>Northstar Sales Deal Dashboard</title>
 <style>
   :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --accent:#2f81f7; --green:#3fb950; }
   * { box-sizing: border-box; }
@@ -38,14 +38,14 @@
 <body>
 <header>
   <div>
-    <h1>📈 Sales Deal Dashboard</h1>
-    <div class="sub">Fictional demo data — for the Vibathon</div>
+    <h1>📈 Northstar Sales Deal Dashboard</h1>
+    <div class="sub">Fictional demo data — snapshot December 1, 2026 — base app before skill enhancement</div>
   </div>
   <button class="primary" id="addBtn">+ Add opportunity</button>
 </header>
 <main>
   <section class="kpis">
-    <div class="kpi"><div class="label">Total pipeline</div><div class="value" id="kTotal"></div></div>
+    <div class="kpi"><div class="label" id="totalLabel">All deal value</div><div class="value" id="kTotal"></div></div>
     <div class="kpi"><div class="label">Deals</div><div class="value" id="kCount"></div></div>
     <div class="kpi"><div class="label">Average deal size</div><div class="value" id="kAvg"></div></div>
   </section>
@@ -81,10 +81,10 @@
     { company:"Fabrikam Inc",       value: 45000, stage:"Proposal",    close:"2027-01-20", next:"Send revised proposal" },
     { company:"Northwind Traders",  value: 78000, stage:"Qualified",   close:"2027-02-10", next:"Discovery workshop" },
     { company:"Adventure Works",    value:210000, stage:"Closed Won",  close:"2026-11-30", next:"Kickoff meeting" },
-    { company:"Tailspin Toys",      value: 32000, stage:"Prospecting", close:"2027-03-05", next:"Intro email to CTO" },
-    { company:"Wide World Importers",value:95000, stage:"Proposal",    close:"2027-01-08", next:"Security review" },
-    { company:"Litware Labs",       value: 61000, stage:"Negotiation", close:"2026-12-22", next:"Legal redlines" },
-    { company:"Proseware Group",    value: 54000, stage:"Qualified",   close:"2027-02-28", next:"Demo for dev leads" },
+    { company:"Tailspin Toys",      value: 32000, stage:"Prospecting", close:"2027-03-05", next:"Intro email to the technology team" },
+    { company:"Wide World Importers",value:95000, stage:"Proposal",    close:"2026-11-28", next:"Security review" },
+    { company:"Litware Labs",       value: 61000, stage:"Negotiation", close:"2026-12-22", next:"" },
+    { company:"Proseware Group",    value: 54000, stage:"Qualified",   close:"2027-02-28", next:"Demo for development leads" },
   ];
   const money = n => n.toLocaleString("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0});
   const $ = id => document.getElementById(id);
@@ -96,6 +96,7 @@
     const f = $("stageFilter").value;
     const list = f === "All" ? deals : deals.filter(d => d.stage === f);
     const total = list.reduce((a,d) => a + d.value, 0);
+    $("totalLabel").textContent = f === "All" ? "All deal value" : "Visible deal value";
     $("kTotal").textContent = money(total);
     $("kCount").textContent = list.length;
     $("kAvg").textContent = money(list.length ? total / list.length : 0);

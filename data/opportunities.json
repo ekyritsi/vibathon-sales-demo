@@ -1,0 +1,74 @@
+[
+  {
+    "id": "NS-001",
+    "company": "Contoso Ltd",
+    "value": 120000,
+    "stage": "Negotiation",
+    "close": "2026-12-15",
+    "next": "Final pricing call",
+    "risk": "Pricing approval is still pending."
+  },
+  {
+    "id": "NS-002",
+    "company": "Fabrikam Inc",
+    "value": 45000,
+    "stage": "Proposal",
+    "close": "2027-01-20",
+    "next": "Send revised proposal",
+    "risk": "The buyer asked for a narrower initial scope."
+  },
+  {
+    "id": "NS-003",
+    "company": "Northwind Traders",
+    "value": 78000,
+    "stage": "Qualified",
+    "close": "2027-02-10",
+    "next": "Discovery workshop",
+    "risk": "Success criteria have not yet been agreed."
+  },
+  {
+    "id": "NS-004",
+    "company": "Adventure Works",
+    "value": 210000,
+    "stage": "Closed Won",
+    "close": "2026-11-30",
+    "next": "Kickoff meeting",
+    "risk": "Signed; handover to the delivery team is next."
+  },
+  {
+    "id": "NS-005",
+    "company": "Tailspin Toys",
+    "value": 32000,
+    "stage": "Prospecting",
+    "close": "2027-03-05",
+    "next": "Intro email to the technology team",
+    "risk": "No discovery meeting has taken place."
+  },
+  {
+    "id": "NS-006",
+    "company": "Wide World Importers",
+    "value": 95000,
+    "stage": "Proposal",
+    "close": "2026-11-28",
+    "next": "Security review",
+    "risk": "The target close date has passed; security review is outstanding."
+  },
+  {
+    "id": "NS-007",
+    "company": "Litware Labs",
+    "value": 61000,
+    "stage": "Negotiation",
+    "close": "2026-12-22",
+    "next": "",
+    "risk": "Legal redlines are unresolved and no next action is recorded."
+  },
+  {
+    "id": "NS-008",
+    "company": "Proseware Group",
+    "value": 54000,
+    "stage": "Qualified",
+    "close": "2027-02-28",
+    "next": "Demo for development leads",
+    "risk": "Budget timing still needs confirmation."
+  }
+]
