@@ -1,51 +1,35 @@
 # 🛠️ Your Turn: Build a Sales Dashboard with AI
 
-**No coding. No installs. ~15 minutes.**
+**One prompt. No coding, Git, or terminal.**
 
-## Step 1 — Open the GitHub Copilot app
-Sign in with your GitHub account if asked.
+## 1. Start in an empty folder
 
-## Step 2 — Start a new session in an empty folder
-1. Create a new folder on your Desktop called **`my-dashboard`**.
-2. In the Copilot app, start a **new session** and choose that folder as the workspace.
-   *(If asked about Git or a repository — skip it. You don't need one.)*
+Create a folder on your Desktop called `my-dashboard`. Open the GitHub Copilot app, sign in if asked, and start a new session using that folder. If you're blocked, pair with a neighbor.
 
-## Step 3 — Paste the starter prompt
-Copy the prompt from [`prompts/1-starter-prompt.md`](prompts/1-starter-prompt.md) and press Enter.
-Watch Copilot work on the app; timing varies. If it asks permission to create the dashboard file, review that request before allowing it.
+## 2. Paste this one prompt
 
-## Step 4 — Open your app
-Go to your `my-dashboard` folder and **double-click `index.html`**. It opens in your browser. 🎉
-Try it: filter by stage, add a deal.
+```text
+Build a simple Sales Deal Dashboard for a pipeline meeting. Start with eight
+fictional deals, including at least two in the Proposal stage. For each deal,
+show the company, value in USD, stage, close date, and next action.
 
-## Step 5 — Make it yours (pick 1; a second is a bonus)
-Choose one prompt from [`prompts/2-play-prompts.md`](prompts/2-play-prompts.md) — or describe your own idea in plain words.
-After each change: **refresh the browser** (⌘R / Ctrl+R).
+Let me filter by stage or see all stages, and add a fictional deal with a
+simple form. Show the total value, deal count, and average value for the deals
+on screen. Update those numbers when I filter or add a deal.
 
-## Step 6 — Share
-Be ready to show your best change in 30 seconds.
+Save it as a single self-contained index.html in this folder that I can open
+by double-clicking. Use no real customer data, external services, package
+installs, Git repository, or server. Tell me where you saved it.
+```
 
----
+If Copilot asks to create the dashboard file, review the request before allowing it. While it builds, watch the presenter show **skills** (playbooks), **agents** (specialists), **MCP** (connections to tools and data), and **canvases** (work surfaces beside Chat). You don't need to set up any of them.
 
-### What you'll see on the presenter's screen
+## 3. Run a pipeline meeting
 
-While your app builds, there is a short tour. You do **not** need to install or configure any of these.
+Double-click `index.html` in `my-dashboard` to open it in your browser. From here on, work in the dashboard, not in Chat.
 
-| Term | Plain English | Sales analogy |
-|---|---|---|
-| **Skill** | Reusable instructions and resources for a particular kind of task | A repeatable sales playbook |
-| **Custom agent** | A specialist assistant configured with a role, instructions, and available tools | Bringing a specialist into the deal |
-| **MCP** | Model Context Protocol: a standard way for AI apps to work with tools and data exposed by connected servers | An integration with an approved business system |
-| **Canvas** | An interactive panel beside the conversation for supported content or workflows | A shared working surface, not just another chat message |
+1. Filter to **Proposal**. Which deal would you prioritize, and why? Use its value, close date, or next action to make your case.
+2. Add a fictional **$50,000 Proposal** deal with a next action of your choice. With **Proposal** still selected (or selected again), check that the total went up by $50,000 and the count by one.
+3. Tell a neighbor which deal you'd prioritize and whether the numbers moved as expected.
 
-Memory aid: **playbook, specialist, connection, work surface**.
-
-### 💡 Tips
-- **Something looks off?** Just say so: *"The total doesn't update when I add a deal — fix it."*
-- **Be specific:** "Make the header bigger and green" beats "make it nicer".
-- **Change one thing at a time** — it's easier to see what happened.
-- **Stuck?** Raise your hand or pair with a neighbor.
-
-### ⚠️ Rules
-- Fictional data only — never paste real customer, deal, or personal data.
-- No need for Git, terminal, or installing anything.
+If the file isn't ready or something doesn't work, pair up or use the presenter's finished example. Use fictional data only, including in the dashboard form.

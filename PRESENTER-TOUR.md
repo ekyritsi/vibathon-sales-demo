@@ -1,6 +1,6 @@
 # Presenter tour: playbook, specialist, connection, work surface
 
-**When:** 11:18-11:22, after everyone has submitted the starter prompt.
+**When:** 11:18-11:22, after everyone has submitted the handout's single prompt.
 **Goal:** Give sales leaders a memorable explanation, not a configuration tutorial.
 
 Say: "While your dashboard builds, let me show you four ideas behind the app. You don't need to set up any of them today."
@@ -38,16 +38,7 @@ That dashboard skill is an illustrative use case unless you actually prepared it
 **Say:**
 > "An agent can work toward a goal using the tools it's allowed to use. A custom agent specializes that assistant with a role, instructions, and tool choices. Think of bringing a solution engineer or reviewer into a deal. A skill is the playbook; the agent is the specialist who can use it."
 
-**Optional prepared action:** In a separate session scoped to a copy of the fallback, select an available read-only reviewer and submit:
-
-```text
-Review index.html without changing files or running commands. From the source,
-identify up to three concrete issues a sales leader could encounter when
-filtering or adding deals. Explain any findings in plain English. If you find
-none, say so. Distinguish source review from actually testing in a browser.
-```
-
-Only submit this if rehearsed; do not wait for the answer during the tour. Return to it during show-and-tell if ready. A normal chat prompt asking for a review does not itself demonstrate that a custom agent was selected. Do not claim agents necessarily run in parallel or independently approve their own work.
+**Tie it to the dashboard:** "A reviewer could check whether the pipeline totals make sense when you change the stage filter. In a minute, you'll do that check yourselves." Show the specialist's role without submitting another request.
 
 ## 2:00-3:00 | MCP: "Connect approved tools and data"
 
@@ -72,11 +63,11 @@ Only submit this if rehearsed; do not wait for the answer during the tour. Retur
 Use an ordinary preview or editor for this tour, not a Foundry agent deployment workflow. Capabilities differ by canvas; opening one does not automatically build, deploy, or connect anything.
 
 **Close:**
-> "Playbook, specialist, connection, work surface. Now back to your dashboard: open it, try it, and ask for one change."
+> "Playbook, specialist, connection, work surface. Now leave Chat, open your dashboard, and decide which deal you'd bring to a pipeline meeting."
 
 ## Keep the demo honest and on time
 
-- Stop at four minutes, even if an optional request is still running.
+- Stop at four minutes so everyone has time in the dashboard.
 - Explain what is actually on screen. Distinguish configured features from illustrative possibilities.
 - Use only fictional or approved demo content; hide account information and other sessions.
 - Do not equate a working prototype with a production-ready application.
