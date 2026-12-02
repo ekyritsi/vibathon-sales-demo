@@ -1,18 +1,21 @@
-# Northstar Vibathon: Excel to a working sales app
+# Ingram Micro Vibathon: Excel to a working sales app
 
-**11:00-11:40 | No coding, repository, Git commands or server.**
+**Ingram Micro Bangalore | Thursday, 3 December 2026 | 40 minutes**
+
+No coding, repository, Git commands or server.
 
 Everyone works separately on their own laptop. Use the Copilot app, your event
 account and desktop **Chrome or Edge**. Internet is needed for Copilot; the
 generated app may also need it to load an Excel library.
 
 The [attendee page](https://ekyritsi.github.io/vibathon-sales-demo/#steps)
-has all downloads, the event account link and QR, and copyable prompts.
+has downloads and copyable prompts. Ask the event organizer for the Ingram
+Micro account link.
 
 ## A-C. Get ready
 
-1. Get your session credentials from the event account link on the attendee
-   page. Keep them private.
+1. Get your session credentials using the Ingram Micro event account link
+   from the organizer. Keep them private.
 2. [Download the Copilot app](https://github.com/github/app#install), sign in
    with the event account, and select **Copilot Fusion > Fusion Standard**
    in the model picker. No need to install Git.

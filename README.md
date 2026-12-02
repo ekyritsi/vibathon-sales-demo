@@ -1,6 +1,8 @@
 # Vibathon: build a sales tool with GitHub Copilot
 
-**11:00-11:40 | Copilot app, event account, desktop Chrome or Edge. No coding, no Git.**
+**Ingram Micro Bangalore | Thursday, 3 December 2026 | 40 minutes**
+
+Copilot app, event account, desktop Chrome or Edge. No coding, no Git.
 
 You are the sales leadership team at **Northstar Revenue Systems**, an entirely
 fictional software company. Its opportunities live in Excel. Build your own
